@@ -120,3 +120,12 @@ footer span{color:#d3d4c9}
   .github{padding:1px}
   .controls:not([hidden]){gap:4px}
 }
+
+.notice{background:#383321;color:#f8f1d8;font-size:14px;border-top:1px solid #6d5a32}
+.notice .wrap,.status{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px}
+.notice .wrap{padding-block:10px}
+.notice strong{font:700 13px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--gold)}
+.notice a{font-weight:bold}
+.status{gap:12px 18px}
+.status img{display:block}
+@media(max-width:580px){.notice{font-size:13px;line-height:1.45}.notice .wrap{gap:3px}}

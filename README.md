@@ -5,12 +5,19 @@ The project site and field manual live at [openbhd.github.io](https://openbhd.gi
 Build the manual and roadmap, then check the local links.
 
 ```sh
+python3 -B -m unittest test_progress
 python3 -B build_docs.py
 python3 -B build_roadmap.py
 python3 -B check.py public
 ```
 
-The progress tables in [docs/roadmap.md](docs/roadmap.md) come from the [engine checklist](https://github.com/OpenBHD/OpenBHD/blob/e6775718b6d4dd22779a1d5f733f3be71bc04edb/TODO.md). Refresh both tables together when measurements change.
+## Update progress
+
+Edit the [engine checklist](https://github.com/OpenBHD/OpenBHD/blob/master/TODO.md) once. The Pages workflow rebuilds the site daily at 04:37 UTC and on site changes. Use **Actions**, **Website**, **Run workflow** to refresh immediately.
+
+`build_roadmap.py` resolves the latest commit that changed the checklist on master. It reads only that revision of TODO.md, checks counts, percentages and map IDs, then generates the roadmap and the progress badge shared by the site and engine README. The roadmap links back to the exact commit. An invalid table stops publication.
+
+For an offline preview, replace the roadmap command with `python3 -B build_roadmap.py --local ../OpenBHD/TODO.md`. The other steps stay the same.
 
 Preview with `python3 -m http.server 8000 --bind 127.0.0.1 --directory public`. Pushes to master deploy through GitHub Pages.
 

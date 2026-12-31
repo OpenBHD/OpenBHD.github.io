@@ -4,6 +4,8 @@ Install **Delta Force: Black Hawk Down** first. Install **Team Sabre** for the e
 
 ## Nightly builds {#nightly}
 
+Nightly artifacts are experimental. There are no stable release binaries yet.
+
 Sign in to GitHub and open the latest run with a successful **build** job in the project you need. Download its artifact and extract the outer ZIP. Each download includes SHA256SUMS. On Linux, run `sha256sum -c SHA256SUMS` from the extracted folder. On Windows, use `Get-FileHash` in PowerShell and compare the SHA256 value.
 
 - [Client and editor](https://github.com/OpenBHD/OpenBHD/actions/workflows/nightly.yml) for Windows and Linux x64. Extract the archive for your system and rename the BHD-Editor folder to **OpenBHD**.

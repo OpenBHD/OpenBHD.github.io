@@ -1,11 +1,18 @@
 """Render the measured tables from the engine's Markdown roadmap."""
-from html import escape
+import argparse
+from progress import fetch, parse, badge
 from pathlib import Path
 import re
 
 root = Path(__file__).resolve().parent
 public = root / 'public'
-source = (root / 'docs/roadmap.md').read_text(encoding='utf8')
+cli = argparse.ArgumentParser(description=__doc__)
+cli.add_argument('--local', type=Path, help='Use a local engine TODO.md for offline previews')
+args = cli.parse_args()
+source, commit = (args.local.read_text(encoding='utf8'), None) if args.local else fetch()
+checks, missions = parse(source)
+score = sum(c[2] for c in checks) / len(checks)
+print(f"Roadmap {commit or 'local'}  {len(checks)} checks  {len(missions)} maps  {score:.1f}%")
 home = (public / 'index.html').read_text(encoding='utf8')
 header = home.split('<main')[0].replace('src="gallery.js"', 'src="roadmap.js"')
 header = header.replace('class="road"', 'class="road" aria-current="page"')
@@ -13,26 +20,13 @@ header = re.sub('<title>.*?</title>', '<title>OpenBHD | Roadmap</title>', header
 header = header.replace('</head>', '<link rel="stylesheet" href="roadmap.css"></head>')
 header = re.sub(r'<meta name="description".*?>', '<meta name="description" content="Track OpenBHD test coverage and compare mission behaviour across Black Hawk Down and Team Sabre.">', header)
 footer = home[home.index('<footer'):]
-checks, missions = [], []
-for line in source.splitlines():
-    if not line.startswith('|'):
-        continue
-    fields = [escape(v.strip()) for v in line.strip('|').split('|')]
-    if len(fields) == 3 and fields[2].endswith('%'):
-        name, count, pct = fields
-        checks.append((name, count, float(pct[:-1])))
-    if re.fullmatch(r'(BH|TS)\d{2}', fields[0]):
-        missions.append(fields)
-if len(checks) != 10 or len({row[0] for row in missions}) != 28:
-    raise ValueError('Expected all ten checks and 28 maps')
-score = sum(c[2] for c in checks) / len(checks)
 parts = [header, f"""
 <main id="content">
 <section class="hero"><div class="wrap overview">
 <div><small>Engine development</small><h1>Roadmap</h1>
-<p>We compare the 64-bit client against the original 32-bit game. All maps load. Full mission comparisons are still underway.</p></div>
+<p>We compare the 64-bit client against the original 32-bit game. Each mission lists the next test and any rules the engine skips.</p></div>
 <div class="summary"><small>Roadmap progress</small><strong>{score:.1f}%</strong>
-<p>Average of ten checks, weighted equally. This measures test coverage and milestones. It cannot predict the remaining work.</p></div>
+<p>Average of {len(checks)} checks, weighted equally. This measures test coverage and milestones. It cannot predict the remaining work.</p></div>
 </div></section>
 <section class="paper"><div class="wrap report">
 <h2>Test coverage</h2><div class="metrics">"""]
@@ -53,7 +47,8 @@ for code, title, percent, skipped, disabled, note in missions:
 <summary><b>{code}</b><strong>{title}</strong><span>{percent} BMS</span></summary>
 <p>{note}</p><p>BMS rules skipped: {skipped} &nbsp; WAC blocks disabled: {disabled}</p>
 </details>""")
-parts.append("""</div>
-<p><a href="https://github.com/OpenBHD/OpenBHD/blob/master/TODO.md">Full engineering checklist</a></p>
+parts.append(f"""</div>
+<p><a href="https://github.com/OpenBHD/OpenBHD/blob/{commit or 'master'}/TODO.md">Engineering checklist at {commit[:8] if commit else 'master'}</a></p>
 </div></section></main>""")
 (public / 'roadmap.html').write_text('\n'.join(parts + [footer]), encoding='utf8')
+(public / 'progress.svg').write_text(badge(score), encoding='utf8')

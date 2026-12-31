@@ -34,8 +34,11 @@ jobs:
           node-version: '24.24.0'
           package-manager-cache: false
       - name: Build local site
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 -B build_docs.py
+          python3 -B -m unittest test_progress
           python3 -B build_roadmap.py
           python3 -B check.py public
       - name: Audit every page three times

@@ -3,6 +3,8 @@ on:
   push:
     branches: [master]
   pull_request:
+  schedule:
+    - cron: '37 4 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,8 +28,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: |
+      - name: Build and validate the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           python3 -B build_docs.py
+          python3 -B -m unittest test_progress
           python3 -B build_roadmap.py
           python3 -B check.py public
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
