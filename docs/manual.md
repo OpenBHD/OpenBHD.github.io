@@ -63,11 +63,13 @@ Replace the example path with your game folder. The x64 client runs directly on 
 
 Both clients keep the scene on the GPU through lighting, reflections, particles, night vision and weapon optics. The CPU prepares visible geometry, terrain samples, wave data and HUD artwork. The native client runs without the Windows bridge.
 
-Set `BHD_MESHES=cpu` to compare software geometry with the same Vulkan display. Set `BHD_VIDEO=software` to bypass Vulkan entirely. For a software build, skip the renderer checkout and run `BHD_VULKAN=0 sh native/build_linux.sh`. Set `BHD_MUTE=1` to silence game audio.
+Set `BHD_MESHES=cpu` to compare software geometry with the same Vulkan display. On older GPUs, set `BHD_VIDEO=opengl` for OpenGL 2.1 presentation and filtering with CPU scene rendering. Use `BHD_VIDEO=software` for software display. For a software build, skip the renderer checkout and run `BHD_VULKAN=0 sh native/build_linux.sh`. Set `BHD_MUTE=1` to silence game audio.
 
 ## First mission {#controls}
 
-Start on Weapons Range South to check movement and aiming. On Windows, campaign missions open on the map. Press **F** to enter first person and **B** to read the briefing.
+Leave the mission code out to open the main menu. Under **Single Player**, use Left and Right to switch campaigns and Enter to play. Start on Weapons Range South to check movement and aiming. Press **Esc** to pause solo play. Under **Options**, choose **Sound** to adjust voice, effects and ambience or switch to headphones or surround sound.
+
+On Windows, campaign missions started directly from the command line open on the map. Press **F** to enter first person and **B** to read the briefing.
 
 - Move with **WASD**. Hold the right mouse button to aim. Left click to fire and press **R** to reload.
 - Use **G** at a mounted gun. Press **E** to leave a vehicle when safe.
@@ -133,7 +135,7 @@ Choose the game folder, mission and player count. Select **Start server**. Use *
 
 ### Deathmatch and team deathmatch
 
-Select **Deathmatch** for two to four players or **Team Deathmatch** for two teams of two. Use matching builds of the dedicated host and client. The server sets the frag limit and round timer. Eliminated players respawn automatically. Revives are available in co-op only.
+Select **Deathmatch** for 2 to 32 players or **Team Deathmatch** for two equal teams of 2 to 16. Hold **Tab** to view scores. Campaign co-op supports 2 to 4 players. Use matching builds of the dedicated host and client. The server sets the frag limit and round timer. Eliminated players respawn automatically. Revives are available in co-op only.
 
 Start a local test from the server checkout on the DMM_01H arena. Replace the game directory with your own.
 
@@ -152,6 +154,8 @@ Use `--mode tdm --rotation TDMM_01A,TDMR_01A --players 4` for team play. Connect
 
 Clone [OpenBHD Launcher](https://github.com/OpenBHD/OpenBHD-Launcher) next to OpenBHD and OpenBHD-Server. Build each project separately. Start `OpenBHD.exe` on Windows.
 
+See [launcher packages](https://github.com/OpenBHD/OpenBHD-Launcher/blob/master/PACKAGING.md) for AppImage, Flatpak, portable Windows and installer instructions. The launcher and game client are separate downloads.
+
 ### Linux desktop
 
 The C++ launcher connects directly to X11 or Wayland. For a prebuilt nightly, extract the archive and run `./OpenBHD`. To build from source on Ubuntu 26.04, run these commands from the launcher directory.
@@ -166,7 +170,7 @@ sh build_linux.sh
 
 The desktop installer adds **OpenBHD** to your applications menu. You can skip it or remove the entry with `./OpenBHD --remove`. Select the game folder containing `dfbhd.exe`. Use **Hide to tray** on desktops with an active indicator host. Use **Mute game** to silence the native client.
 
-![Linux launcher with the mission list, game settings and LAN controls](manual/linux.webp "Select a mission, set the resolution and choose Play Classic or Play Enhanced.")
+![Linux launcher with the mission list, game settings and LAN controls](manual/linux.webp "Choose Play Classic or Play Enhanced. Check Start selected mission to skip the main menu.")
 
 Open **Missions** to host or join native games. **LAN Servers** searches for retail co-op sessions. Select a server, choose **Join Retail** and finish joining in the game. **Mods** shares its settings with the Windows launcher. Retail actions require Wine and the matching Windows launcher executable.
 
