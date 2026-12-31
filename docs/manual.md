@@ -132,6 +132,10 @@ python3 launch.py
 
 The desktop installer adds **OpenBHD** to your applications menu. You can skip it or remove the entry with `python3 install_desktop.py --remove`. Select the game folder containing `dfbhd.exe`. Use **Hide to tray** on desktops with an active indicator host. Use **Mute game** to silence the native client.
 
+![Linux launcher with the mission list, game settings and LAN controls](manual/linux.webp "Select a mission, set the resolution and choose Play Classic or Play Enhanced.")
+
+Open **Missions** to host or join native games. **LAN Servers** searches for retail co-op sessions. Select a server, choose **Join Retail** and finish joining in the game. **Mods** shares its settings with the Windows launcher. Retail actions require Wine and the matching Windows launcher executable.
+
 The Windows interface shown below remains available with `python3 launch.py --wine` for the original game and its mods.
 
 ![Launcher with game path, optional mods and shortcuts for editing and hosting](manual/launcher.webp "Use Browse to select the original game executable.")
