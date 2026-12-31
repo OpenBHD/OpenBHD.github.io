@@ -31,7 +31,16 @@ figcaption{justify-content:space-between;gap:8px;padding:9px 13px 9px 20px;font-
 .controls{white-space:nowrap}
 button{cursor:pointer;background:none;color:white;border:1px solid #55584c;padding:0;width:42px;height:40px;margin-left:6px}
 button:hover{background:var(--gold);color:var(--ink)}
-button svg{width:18px;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:2}
+button img{width:15px;height:16px;vertical-align:middle}
+.github, .platforms, .platforms a{display:flex;align-items:center}
+.github{padding:6px}
+.github img,button img,.platforms img{filter:invert(1)}
+.github:hover img,button:hover img,.platforms a:hover img{filter:none}
+.github:hover{background:var(--gold)}
+.platforms{margin-top:25px;gap:22px;font-size:14px;color:#d3d4c9}
+.platforms a{gap:9px;text-decoration:none}
+.platforms a:hover img,.brand img,.github:hover img{filter:brightness(0) saturate(100%) invert(82%) sepia(72%) saturate(1145%) hue-rotate(326deg)}
+.github:hover img{filter:none}
 .paper{background:var(--paper);color:var(--ink);border-top:4px solid var(--gold)}
 .paper small,.guides span{color:#795416}
 .paper a:hover{color:#895300}
@@ -61,7 +70,7 @@ aside small{width:100%}
 nav{height:60px;font-size:13px;gap:14px}
 .brand{font-size:21px;gap:6px}
 .brand img{width:23px}
-.road{display:none}
+
 .spread{padding:30px 0 22px;gap:26px}
 .intro h1{margin:6px 0 14px;font-size:19vw}
 .intro p{font-size:16px}
@@ -73,4 +82,18 @@ figcaption{font-size:14px;padding:10px 4%}
 #code{display:block;border:0}
 footer{font-size:12px}
 .guides a{font-size:23px}
+}
+
+@media(max-width:700px){
+nav{font-size:13px;gap:12px}
+.github img{width:22px}
+figcaption strong{display:block}
+#code{border:0}
+.platforms{font-size:13px;gap:16px}
+}
+@media(max-width:420px){
+.brand img{display:none}
+nav{gap:9px;font-size:12px}
+.github{padding:3px}
+button{width:35px;margin-left:2px}
 }
