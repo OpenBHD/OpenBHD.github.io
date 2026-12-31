@@ -3,6 +3,7 @@
     "collect": {
       "staticDistDir": "../../public",
       "maxAutodiscoverUrls": 0,
+      "autodiscoverUrlBlocklist": ["/404.html"],
       "numberOfRuns": 3
     },
     "upload": {
