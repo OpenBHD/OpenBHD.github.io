@@ -4,9 +4,15 @@ Install **Delta Force: Black Hawk Down** first. Install **Team Sabre** for the e
 
 ## Nightly builds {#nightly}
 
-Nightly artifacts are experimental. There are no stable release binaries yet.
+Nightly artifacts are experimental. The client, launcher and dedicated server have no stable releases yet. The [launcher updater](#updates) only installs stable releases.
 
-Sign in to GitHub and open the latest run with a successful **build** job in the project you need. Download its artifact and extract the outer ZIP. Each download includes SHA256SUMS. On Linux, run `sha256sum -c SHA256SUMS` from the extracted folder. On Windows, use `Get-FileHash` in PowerShell and compare the SHA256 value.
+Sign in to GitHub and choose a run where **build** and **attest** succeeded. Download its artifact and extract the outer ZIP. Check the [build provenance](https://cli.github.com/manual/gh_attestation_verify) of each package before opening it. For example, from the extracted launcher download on Windows, run
+
+```bat
+gh attestation verify OpenBHD-Portable-x64.zip --repo OpenBHD/OpenBHD-Launcher
+```
+
+Check the workflow and commit against your chosen run. Stop if verification fails. On Linux, run `sha256sum -c SHA256SUMS` to check the complete set. On Windows, use `Get-FileHash` in PowerShell and compare the SHA256 value with `SHA256SUMS`.
 
 - [Client and editor](https://github.com/OpenBHD/OpenBHD/actions/workflows/nightly.yml) for Windows and Linux x64. Extract the archive for your system and rename the BHD-Editor folder to **OpenBHD**.
 - [Launcher](https://github.com/OpenBHD/OpenBHD-Launcher/actions/workflows/nightly.yml) for Windows and Linux. Extract its files into **OpenBHD-Launcher**.
@@ -216,6 +222,33 @@ The Windows interface shown below remains available with `./OpenBHD --wine` for 
 
 Choose **Play classic** or **Play enhanced** to run the 64-bit client. If a tool cannot start, check its standalone build and verify that the three project folders share one parent directory.
 
+## Launcher updates {#updates}
+
+**Use a source build or a [nightly](#nightly) for now.** Until a component has a stable, immutable GitHub release with a verified x64 ZIP, the launcher cannot install it. The Weapons mod has its own [installer](#weapons).
+
+Use Flatpak itself to update a Flatpak installation. Install companion tools separately outside the sandbox. The built-in updater is disabled there.
+
+### Sign in once
+
+Install a recent [GitHub CLI](https://cli.github.com/) with `gh release verify-asset` and `gh attestation verify`. The launcher looks for `%ProgramFiles%\GitHub CLI\gh.exe` on Windows and `/usr/bin/gh` or `/usr/local/bin/gh` on Linux. The CLI must be accessible to the launcher itself.
+
+In a terminal under the same user account, run
+
+```sh
+gh auth login --hostname github.com
+gh auth status --hostname github.com
+```
+
+Complete the [GitHub sign-in](https://cli.github.com/manual/gh_auth_login) in your browser. Keep credentials out of the launcher and support requests. See [update privacy](privacy.html#updates) for what the CLI sends.
+
+### Install or repair
+
+Open **Updates** and select **Launcher**, **Game and editor** or **Dedicated server**. Selecting a component starts the check and installs an available newer release. To replace the current version, choose the reinstall option and select the component again. Restart after updating the launcher.
+
+The updater checks the [release asset](https://cli.github.com/manual/gh_release_verify-asset) and [build provenance](https://cli.github.com/manual/gh_attestation_verify) against the expected repository, workflow, tag and commit. It rejects downgrades and skips drafts, prereleases and nightly artifacts. If verification fails, keep your previous build and check your CLI version, GitHub sign-in and connection.
+
+Managed versions stay outside the original game in `%LOCALAPPDATA%\OpenBHD\releases` on Windows or `$XDG_DATA_HOME/openbhd/releases` on Linux, usually `~/.local/share/openbhd/releases`. Each successful install uses a separate directory.
+
 ## Graphics {#renderer}
 
 Vulkan builds of both x64 clients link the renderer directly. Set `BHD_VIDEO=vulkan` to require Vulkan at startup. The Linux console reports `Vulkan geometry` when mesh rendering is active.
@@ -263,6 +296,20 @@ Reproduce the issue without mods. Record the mission ID, first failed trigger, b
 ### The lobby is waiting
 
 The mission begins when every slot is filled. Check roster size, bind address, port, firewall and map version. Keep Internet port forwarding disabled.
+
+## Community forums {#forums}
+
+[OpenBHD Forums](https://github.com/OpenBHD/OpenBHD-Forums) is a separate self-hosted project for community operators. The link opens the source repository. Joining a forum requires the address of a specific community's installation.
+
+### For members
+
+Check the operator's [privacy and retention settings](privacy.html#forums) before registering. If the operator supports email, verify your address to enable password recovery. Under **Settings > Your data**, download an account export before deleting your account. Posts remain visible under a deleted author.
+
+### For operators
+
+Set `FORUM_AUDIT_RETENTION_DAYS` to a positive number to expire audit entries. The default value of zero keeps them indefinitely. Tell members which records you retain and how to request removal.
+
+Email delivery is optional. Configure the SMTP host, sender and TLS mode for your relay. Keep the password in a private file outside the checkout. Test delivery with your own account before enabling email recovery and notifications for members.
 
 ## Contribute {#contribute}
 

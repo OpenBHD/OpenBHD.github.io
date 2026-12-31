@@ -18,7 +18,13 @@ Opening the retail LAN browser sends discovery requests on your local network. H
 
 ## Updates and downloads {#updates}
 
-Updates are manual. The Windows launcher can open the GitHub releases page in your browser. You choose which files to download and install. GitHub handles those requests and may associate them with a signed-in account. Nightly downloads require GitHub sign-in.
+**Updates are manual.** Opening the launcher's **Updates** menu reads installed versions locally. Selecting a component to install, update or reinstall starts GitHub CLI. The launcher does not poll for updates in the background. Flatpak builds disable this updater.
+
+The launcher passes GitHub CLI the project repository, release and asset names, expected build workflow and revision information. The CLI requests release metadata, the tagged commit, a matching download when needed and verification records from GitHub. These requests can reveal your IP address, signed-in account, chosen component, operating system and artifact digest to GitHub. The updater does not upload your game folder, settings, saves or server list.
+
+[GitHub CLI manages sign-in](https://cli.github.com/manual/gh_auth_login). It normally uses the system credential store and can fall back to a plain text file. Check the location with `gh auth status`. The launcher does not ask for or save a GitHub password or token. Nightly downloads use GitHub sign-in in your browser.
+
+The updater keeps installed versions in your local user data directory. See [update instructions](docs.html#updates) for the paths and verification steps.
 
 Source builds can fetch dependencies from other projects. A container pull contacts the registry you select. Those services receive the requesting IP address and information about the requested file or image.
 
@@ -54,11 +60,35 @@ Sentry receives your network IP address when accepting a report. OpenBHD enables
 
 Choose **Later** to keep the marker locally or **Discard** to clear it. Set `OPENBHD_CRASH_REPORTS=0` before startup to disable capture, review and sending. Existing markers remain. See [crash report controls](docs.html#reports) for file locations and terminal commands. Operating system crash services have their own settings.
 
-## Forums and support {#forums}
+## Self-hosted forums {#forums}
+
+[OpenBHD Forums](https://github.com/OpenBHD/OpenBHD-Forums) is software that communities can host themselves. This website does not register forum accounts. Check the operator's privacy notice before joining a particular forum.
+
+### Accounts and posts
+
+A forum can store your username, profile, password hash, optional email address, watched threads, posts and uploaded files. Your profile and posts are visible to people with access to those pages. Your email address is hidden from other members, but a badge can show that you verified it. Review attachments for personal details before posting.
+
+### Sessions and moderation
+
+The forum uses cookies for sign-in and security. Session records include IP address and browser information. Sessions expire after seven days of inactivity or 30 days from sign-in by default. The operator can change these limits.
+
+Administrators can keep moderation actions, bans and security events. The default audit log has no automatic expiry. Operators can set a retention period. Database backups, server logs and copies of posts can outlast the live records.
+
+### Email and optional services
+
+SMTP delivery is off by default. When enabled, the operator's mail relay receives the recipient address and message content. Messages can include verification, recovery or two-factor codes, sign-in alerts, watched thread updates and digests.
+
+If you enable browser notifications, the forum stores a push subscription and uses your browser's push service. If you sign in through an external identity provider, that provider processes the login and shares account information with the forum. Ask the operator which providers it uses.
+
+### Export and removal
+
+Under **Settings > Your data**, request an export or delete your account. Protect the export because it can contain addresses and session details. Account deletion removes sessions and account links. Existing posts remain under a deleted author. Contact the operator about removing individual posts, attachments, audit records or backups.
+
+## GitHub and support {#support}
 
 Public issues, discussions and pull requests can show your account name, posts, attachments and commit metadata. Others can copy those materials. Remove private addresses, local paths, keys and personal details from screenshots or logs before posting.
 
-This site has no forum sign-in. GitHub handles accounts and moderation tools on GitHub. Other forums and chat services have their own policies. Contact the service or moderator that hosts a post to request removal.
+GitHub handles accounts and moderation tools on GitHub. Other forums and chat services have their own policies. Contact the service or moderator that hosts a post to request removal.
 
 Emailing the project shares your sender address, message and attachments with maintainers and our mail provider. We use these details to respond to your request. Report security problems through the repository's private reporting process.
 
