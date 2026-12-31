@@ -51,7 +51,7 @@ Run the SDK download once. Keep `SDL3.dll` and `SDL3-LICENSE.txt` beside `BHD64.
 On Ubuntu 26.04, install a Vulkan driver for your GPU. Then install the build tools and clone both repositories into the same directory.
 
 ```sh
-sudo apt install git g++ make pkg-config python3-pil libsdl3-dev glslang-tools
+sudo apt install git g++ make pkg-config python3-pil libsdl3-dev glslang-tools libcurl4-openssl-dev
 git clone https://github.com/OpenBHD/OpenBHD.git
 git clone https://github.com/OpenBHD/OpenBHD-Renderer.git
 cd OpenBHD
@@ -180,6 +180,10 @@ Use `--mode tdm --rotation TDMM_01A,TDMR_01A --players 4` for team play. Connect
 - [Server administration and round reports](https://github.com/OpenBHD/OpenBHD-Server/blob/master/ADMIN.md)
 - [Docker Compose setup](https://github.com/OpenBHD/OpenBHD-Server/blob/master/DOCKER.md)
 
+### Pterodactyl
+
+For a Linux Wings node, import the [OpenBHD egg](https://github.com/OpenBHD/OpenBHD-Pterodactyl) into a custom nest. Use one private TCP allocation above 1023 and restrict access to trusted players. Disable automatic startup until you have copied your own game archives into the server's `game` directory.
+
 ## Launcher {#launcher}
 
 Clone [OpenBHD Launcher](https://github.com/OpenBHD/OpenBHD-Launcher) next to OpenBHD and OpenBHD-Server. Build each project separately. Start `OpenBHD.exe` on Windows.
@@ -192,7 +196,7 @@ The C++ launcher connects directly to X11 or Wayland. For a prebuilt nightly, ex
 
 ```sh
 sudo apt install g++ pkg-config libx11-dev libwayland-dev wayland-protocols libxkbcommon-dev \
-  libfontconfig-dev libfreetype-dev libpng-dev libsystemd-dev libjson-c-dev fonts-liberation
+  libfontconfig-dev libfreetype-dev libpng-dev libsystemd-dev libjson-c-dev fonts-liberation libcurl4-openssl-dev
 sh build_linux.sh
 ./OpenBHD --install
 ./OpenBHD
@@ -215,6 +219,30 @@ Choose **Play classic** or **Play enhanced** to run the 64-bit client. If a tool
 Vulkan builds of both x64 clients link the renderer directly. Set `BHD_VIDEO=vulkan` to require Vulkan at startup. The Linux console reports `Vulkan geometry` when mesh rendering is active.
 
 The [renderer build guide](https://github.com/OpenBHD/OpenBHD-Renderer) covers the original 32-bit game, DXVK and the separate 64-bit worker. Test these changes in a disposable copy of the game.
+
+## Weapons mod {#weapons}
+
+[OpenBHD Weapons](https://github.com/OpenBHD/OpenBHD-Weapons) adds 3D iron sights and picture-in-picture scopes to the original Team Sabre 1.4.0.20 game. It runs in a separate single-player copy on Windows x64 or Wine. The native 64-bit client does not use this installer.
+
+Create a profile in the original game first. Allow 3 GB for the new copy. Select your original game folder in `OpenBHD-Weapons.exe`, then choose a fresh destination outside it. Run `dfbhd.exe` from the new folder. Hold right click or mouse button 4 to aim. Keep the original installation for multiplayer.
+
+## Crash reports {#reports}
+
+A crash can leave a one-byte marker on your computer. The report summary names the program, operating system, architecture and fault category. If you choose to send it, Sentry receives the summary with a random event ID and can see your network IP address. The report excludes memory dumps, game files and personal paths.
+
+On Linux, the marker directory is `$XDG_STATE_HOME/OpenBHD` or `~/.local/state/OpenBHD` by default. Each program has its own file. The launcher offers a review on its next start. Choose **Later** or press **Esc** to keep the report local. Choose **Discard** to clear the marker.
+
+![Linux launcher crash review dialog with Later selected](manual/crash-review.webp "Example with a simulated crash marker. Pressing Enter selects Later by default.")
+
+For a terminal review, choose the command for your project. Run the first beside the launcher, the second in the engine checkout or the third in the server checkout.
+
+```sh
+./OpenBHD --crash-report
+dist/native/BHD64 --crash-report
+dist/openbhd-host --crash-report
+```
+
+Press Enter to keep the report local, type `DELETE` to discard it or type `SEND` to submit it once. Set `OPENBHD_CRASH_REPORTS=0` before launching to disable crash reporting. For a Linux launcher build without reporting support, run `OPENBHD_REPORTS=0 sh build_linux.sh`.
 
 ## Troubleshooting {#testing}
 
