@@ -32,7 +32,7 @@ Preview with `python3 -m http.server 8000 --bind 127.0.0.1 --directory public`. 
 
 ## Contribute
 
-For a broken instruction, reproduce it from a clean checkout and include your platform and revision in the pull request. For visual changes, inspect all three pages on a phone and desktop. Run [Lighthouse](tools/lighthouse/README.md) before changing the shared styles or adding large files.
+For a broken instruction, reproduce it from a clean checkout and include your platform and revision in the pull request. For visual changes, inspect the home page, manual, privacy policy and roadmap on a phone and desktop. Run [Lighthouse](tools/lighthouse/README.md) before changing the shared styles or adding large files.
 
 Agents can run the same offline checks using the local checklist above. Edit source Markdown and templates directly. Keep generated HTML, reports, game files and private logs out of Git. For engine work, use the [contributor guide](https://openbhd.github.io/docs.html#contribute).
 
@@ -40,11 +40,11 @@ Agents can run the same offline checks using the local checklist above. Edit sou
 
 The gameplay screenshots were captured with the [OpenBHD client](https://github.com/OpenBHD/OpenBHD) in enhanced mode. The MIT license covers site code. The original game artwork belongs to its respective owners. Barlow Condensed is distributed under the [SIL Open Font License](public/OFL.txt).
 
-## Edit the manual
+## Edit the manual and privacy policy
 
-Edit [docs/manual.md](docs/manual.md), then rebuild the site before previewing it. Keep the generated `public/docs.html` out of Git. The build takes navigation and footer markup from `public/index.html`.
+Edit [the manual](docs/manual.md) or [privacy policy](docs/privacy.md), then run `python3 -B build_docs.py`. Keep both generated HTML files out of Git. Check policy changes against the current software, including local storage and network requests. The build takes navigation and footer markup from `public/index.html`.
 
-The Python builder supports a small Markdown subset. Write each paragraph on one line. Use `## Heading {#stable-anchor}` for contents entries and `### Heading` for subsections. It accepts bold text, inline code, fenced code, bullets, HTTPS links, roadmap links and section links. HTML is escaped.
+The Python builder supports a small Markdown subset. Write each paragraph on one line. Use `## Heading {#stable-anchor}` for contents entries and `### Heading` for subsections. It accepts bold text, inline code, fenced code, bullets, HTTPS links, local page anchors and the project contact email. HTML is escaped.
 
 Store documentation screenshots as WebP in `public/manual`. Use a separate line for each image, for example `![Server console](manual/server.webp "Check the bind address before hosting.")`. The editor, launcher and server images come from their respective OpenBHD projects.
 

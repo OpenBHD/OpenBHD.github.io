@@ -232,6 +232,8 @@ Create a profile in the original game first. Allow 3 GB for the new copy. Select
 
 ## Crash reports {#reports}
 
+See the [privacy policy](privacy.html#reports) for what happens when you choose to share a report.
+
 A crash can leave a one-byte marker on your computer. The report summary names the program, operating system, architecture and fault category. If you choose to send it, Sentry receives the summary with a random event ID and can see your network IP address. The projects scrub IP addresses, though location may still be inferred. The report excludes memory dumps, game files and personal paths.
 
 On Linux, the marker directory is `$XDG_STATE_HOME/OpenBHD` or `~/.local/state/OpenBHD` by default. Each program has its own file. The launcher offers a review on its next start. Choose **Later** or press **Esc** to keep the report local. Choose **Discard** to clear the marker.

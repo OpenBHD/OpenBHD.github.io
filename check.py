@@ -45,7 +45,7 @@ for code in codes:
     compact = (root / 'compact' / (code + '.webp')).read_bytes()
     assert compact[8:12] == b'WEBP' and len(compact) < len(image), code
 
-for page in ('index.html', 'docs.html', 'roadmap.html'):
+for page in ('index.html', 'docs.html', 'privacy.html', 'roadmap.html'):
     html = (root / page).read_text(encoding='utf-8')
     mark = 'icons/book-open.svg' if page == 'docs.html' else 'mark.svg'
     assert f'<a class="brand" href="./"><img src="{mark}"' in html, page

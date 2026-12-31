@@ -20,7 +20,7 @@ def inline(text):
         elif bold:
             parts.append(f"<strong>{escape(bold)}</strong>")
         else:
-            if not re.fullmatch(r"https://[^\s]+|(?:roadmap\.html)?#[a-z0-9-]+", url):
+            if not re.fullmatch(r"https://[^\s]+|(?:(?:roadmap|docs|privacy)\.html)?#[a-z0-9-]+|mailto:openbhd@fastmail\.com", url):
                 raise ValueError(f"Invalid manual link {url!r}")
             parts.append(f'<a href="{escape(url)}">{escape(label)}</a>')
         end = match.end()
@@ -83,16 +83,17 @@ def render(source):
     return contents, "\n".join(blocks)
 
 
-def build():
-    source = (ROOT / "docs/manual.md").read_text(encoding="utf-8")
+def build(name, output, title, description):
+    source = (ROOT / "docs" / name).read_text(encoding="utf-8")
     contents, body = render(source)
     home = (PUBLIC / "index.html").read_text(encoding="utf-8")
     header = home[:home.index("</header>") + len("</header>")]
-    header = re.sub(r"<title>.*?</title>", "<title>OpenBHD | Documentation</title>", header)
+    header = re.sub(r"<title>.*?</title>", f"<title>OpenBHD | {title}</title>", header)
     header = re.sub(r'<script[^>]*src="gallery\.js"[^>]*></script>', "", header)
-    header = header.replace('mark.svg', 'icons/book-open.svg')
-    header = re.sub(r'<meta name="description".*?>', '<meta name="description" content="Build OpenBHD on Windows or Linux, start a LAN game and use the mission editor.">', header)
-    header = header.replace('href="docs.html"', 'aria-current="page" href="docs.html"')
+    header = re.sub(r'<meta name="description".*?>', f'<meta name="description" content="{description}">', header)
+    if output == 'docs.html':
+        header = header.replace('mark.svg', 'icons/book-open.svg')
+        header = header.replace('href="docs.html"', 'aria-current="page" href="docs.html"')
     header = header.replace("</head>", '<link rel="stylesheet" href="manual.css"></head>')
     footer = home[home.index("<footer"):]
     page = f"""{header}
@@ -105,8 +106,11 @@ def build():
 </article>
 </div></main>
 {footer}"""
-    (PUBLIC / "docs.html").write_text(page, encoding="utf-8")
+    (PUBLIC / output).write_text(page, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    build()
+    build("manual.md", "docs.html", "Documentation",
+          "Build OpenBHD on Windows or Linux, start a LAN game and use the mission editor.")
+    build("privacy.md", "privacy.html", "Privacy policy",
+          "What OpenBHD stores locally, what multiplayer hosts receive and how to control optional crash reports.")
