@@ -2,6 +2,29 @@
 
 Install **Delta Force: Black Hawk Down** first. Install **Team Sabre** for the expansion missions. Keep your source folders outside the game directory and back up your saves. Both campaigns are in development.
 
+## Nightly builds {#nightly}
+
+Sign in to GitHub and open the latest run with a successful **build** job in the project you need. Download its artifact and extract the outer ZIP. Each download includes SHA256SUMS. On Linux, run `sha256sum -c SHA256SUMS` from the extracted folder. On Windows, use `Get-FileHash` in PowerShell and compare the SHA256 value.
+
+- [Client and editor](https://github.com/OpenBHD/OpenBHD/actions/workflows/nightly.yml) for Windows and Linux x64. Extract the archive for your system and rename the BHD-Editor folder to **OpenBHD**.
+- [Launcher](https://github.com/OpenBHD/OpenBHD-Launcher/actions/workflows/nightly.yml) for Windows and Linux. Extract its files into **OpenBHD-Launcher**.
+- [Dedicated server](https://github.com/OpenBHD/OpenBHD-Server/actions/workflows/nightly.yml) for hosting. Extract the archive for your system to get **OpenBHD-Server**.
+- [Renderer](https://github.com/OpenBHD/OpenBHD-Renderer/actions/workflows/nightly.yml) for the original Windows game. The native Linux client already includes its Vulkan presenter.
+
+Keep these folders beside one another. See [Launcher setup](#launcher) for desktop dependencies. Nightlies are development builds. Each project checks for changes daily and keeps artifacts for 14 days. A skipped build means that commit already passed.
+
+## Build with Docker {#docker}
+
+Use Docker Buildx with Linux containers. From the root of the [engine checkout](https://github.com/OpenBHD/OpenBHD), run
+
+```sh
+docker buildx build --platform linux/amd64 -f Dockerfile.build --output type=local,dest=dist/docker .
+```
+
+Extract the client and editor ZIP for your system from `dist/docker`. The build needs internet access. Keep game data outside the build directory.
+
+For the other projects, see the [launcher build](https://github.com/OpenBHD/OpenBHD-Launcher/blob/master/DOCKER.md), [server bundles](https://github.com/OpenBHD/OpenBHD-Server/blob/master/DOCKER.md#build-desktop-bundles) and [renderer build](https://github.com/OpenBHD/OpenBHD-Renderer/blob/master/DOCKER.md).
+
 ## Build on Windows {#windows}
 
 Install Git and Python 3.13 with the Python launcher. In Visual Studio Installer, choose **Desktop development with C++** and include the Windows SDK. Open the **x64 Native Tools Command Prompt** in your projects folder.
