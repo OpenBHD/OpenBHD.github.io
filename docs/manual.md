@@ -117,13 +117,29 @@ Use `--mode tdm --rotation TDMM_01A,TDMR_01A --players 4` for team play. Connect
 
 ## Launcher {#launcher}
 
-Clone [OpenBHD Launcher](https://github.com/OpenBHD/OpenBHD-Launcher) next to OpenBHD and OpenBHD-Server. Build each project separately. Start `OpenBHD.exe` on Windows or run `python3 launch.py` on Linux. The graphical launcher requires Wine on Linux. The game can run directly.
+Clone [OpenBHD Launcher](https://github.com/OpenBHD/OpenBHD-Launcher) next to OpenBHD and OpenBHD-Server. Build each project separately. Start `OpenBHD.exe` on Windows.
+
+### Linux desktop
+
+The Linux launcher runs on X11 and Wayland. On Ubuntu, run these commands from the launcher directory.
+
+```sh
+sudo apt install python3-gi gir1.2-gtk-3.0 gir1.2-ayatanaappindicator3-0.1
+python3 install_desktop.py
+python3 launch.py
+```
+
+The desktop installer adds **OpenBHD** to your applications menu. You can skip it or remove the entry with `python3 install_desktop.py --remove`. Select the game folder containing `dfbhd.exe`. Use **Hide to tray** on desktops with an active indicator host. Use **Mute game** to silence the native client.
+
+The Windows interface shown below remains available with `python3 launch.py --wine` for the original game and its mods.
 
 ![Launcher with game path, optional mods and shortcuts for editing and hosting](manual/launcher.webp "Use Browse to select the original game executable.")
 
 Choose **Play classic** or **Play enhanced** to run the 64-bit client. If a tool cannot start, check its standalone build and verify that the three project folders share one parent directory.
 
 ## Vulkan renderer {#renderer}
+
+The native Linux build uses the Vulkan presenter in the renderer checkout. Set `BHD_VIDEO=software` to test a display issue without Vulkan.
 
 The [renderer build guide](https://github.com/OpenBHD/OpenBHD-Renderer) covers the original 32-bit game, DXVK and the separate 64-bit worker. Test these changes in a disposable copy of the game.
 
