@@ -1,0 +1,37 @@
+name: Workflow policy
+on:
+  push:
+    branches: [master]
+    paths: ['.github/**', 'public/**', 'docs/**', '*.py', 'tools/smoke.py']
+  pull_request:
+    paths: ['.github/**', 'public/**', 'docs/**', '*.py', 'tools/smoke.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: policy-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  policy:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 3
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: block
+          disable-sudo-and-containers: true
+          allowed-endpoints: >
+            github.com:443 api.github.com:443 codeload.github.com:443
+            objects.githubusercontent.com:443 *.actions.githubusercontent.com:443
+            *.blob.core.windows.net:443 release-assets.githubusercontent.com:443
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node .github/workflow-policy.mjs
+      - name: Check local HTTP responses
+        run: |
+          python3 -B build_docs.py
+          python3 -B -c 'from test_progress import sample; print(sample())' > "$RUNNER_TEMP/fixture.md"
+          python3 -B build_roadmap.py --local "$RUNNER_TEMP/fixture.md"
+          python3 -B check.py public
+          python3 -B tools/smoke.py
