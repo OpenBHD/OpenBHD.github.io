@@ -16,28 +16,30 @@ dist\native\BHD64.exe
 
 Select the original `dfbhd.exe` when prompted. For enhanced graphics, close the client and run `dist\native\Enhanced.cmd`.
 
-## Run on Linux {#linux}
+## Build on Linux {#linux}
 
-On x86-64 Ubuntu 24.04, build the Windows client with MinGW and start it with Wine.
+Install Git, a C++17 compiler, Make, pkg-config, Python 3 with Pillow, SDL 3.2 or newer with development headers, glslangValidator and a Vulkan driver. Clone both repositories into the same directory.
 
 ```sh
-sudo apt install git g++ make g++-mingw-w64-x86-64-posix python3-pil python3-tk wine wine64
 git clone https://github.com/OpenBHD/OpenBHD.git
+git clone https://github.com/OpenBHD/OpenBHD-Renderer.git
 cd OpenBHD
-MINGW_CXX=x86_64-w64-mingw32-g++-posix sh native/build.sh
-wine dist/native/BHD64.exe
+BHD_VULKAN=1 sh native/build_linux.sh
+dist/native/BHD64 --enhanced "$HOME/Games/Delta Force Black Hawk Down" BH13
 ```
 
-Select the original `dfbhd.exe`. Keep the same Wine prefix when returning to a save. For enhanced graphics run `sh dist/native/enhanced.sh`.
+Replace the example path with your game folder. The x64 client runs directly on Wayland and X11. Use **F** for the map, **F5** to save, **F9** to load and **F11** for fullscreen. The Windows settings and save browser are still separate.
+
+The CPU draws the scene. Vulkan handles presentation and image filtering. For a software build, skip the renderer checkout and run `BHD_VULKAN=0 sh native/build_linux.sh`. Set `BHD_MUTE=1` to silence game audio.
 
 ## First mission {#controls}
 
-Start on Weapons Range South to check movement and aiming. Campaign missions open on the map. Press **F** to enter first person and **B** to read the briefing.
+Start on Weapons Range South to check movement and aiming. On Windows, campaign missions open on the map. Press **F** to enter first person and **B** to read the briefing.
 
 - Move with **WASD**. Hold the right mouse button to aim. Left click to fire and press **R** to reload.
 - Use **G** at a mounted gun. Press **E** to leave a vehicle when safe.
-- Press **F10** for resolution, night vision and mouse settings. Choose **Native** for desktop resolution. Press **F11** to toggle borderless mode.
-- In solo play, **F5** saves, **F8** opens the mission slots and **F9** loads the latest native save. **F6** restarts the mission.
+- On Windows, press **F10** for resolution, night vision and mouse settings. Choose **Native** for desktop resolution. Press **F11** to toggle borderless mode.
+- In solo play, **F5** saves, **F8** on Windows opens the mission slots and **F9** loads the latest native save. **F6** restarts the mission.
 
 [All controls and save behaviour](https://github.com/OpenBHD/OpenBHD/blob/master/native/README.md)
 
@@ -82,7 +84,7 @@ From `dist\native`, the host starts a two-player game of Marka Breakdown with th
 BHD64.exe --host "C:\Games\Delta Force Black Hawk Down" BH01 2
 ```
 
-The second player joins using the host's private IPv4 address. On Linux, prefix each command with `wine`.
+The second player joins using the host's private IPv4 address. On Linux, use `./BHD64` instead of `BHD64.exe` and supply the local Linux game path.
 
 ```bat
 BHD64.exe --join "C:\Games\Delta Force Black Hawk Down" 192.168.1.50
@@ -100,20 +102,22 @@ Choose the game folder, mission and player count. Select **Start server**. Use *
 
 Select **Deathmatch** for two to four players or **Team Deathmatch** for two teams of two. Use matching builds of the dedicated host and client. The server sets the frag limit and round timer. Eliminated players respawn automatically. Revives are available in co-op only.
 
-Start a local test from the server checkout with Weapons Range South. Replace the game directory with your own.
+Start a local test from the server checkout on the DMM_01H arena. Replace the game directory with your own.
 
 ```sh
-python3 server.py --game "$HOME/Games/Delta Force Black Hawk Down" --headless --mode dm --mission BH00 --players 2 --frag-limit 10 --time-limit 15
+python3 server.py --game "$HOME/Games/Delta Force Black Hawk Down" --headless --mode dm --arena DMM_01H --players 2 --frag-limit 10 --time-limit 15
 ```
 
-Use `--mode tdm --players 4` for team play. Connect with the same join command as co-op. Only start a round when every player is ready to join.
+![Team Deathmatch controls in the dedicated server](manual/team-deathmatch.webp "Set the round timer and frag limit before starting the match.")
+
+Use `--mode tdm --rotation TDMM_01A,TDMR_01A --players 4` for team play. Connect with the same join command as co-op. Only start a round when every player is ready to join.
 
 - [Server administration and round reports](https://github.com/OpenBHD/OpenBHD-Server/blob/master/ADMIN.md)
 - [Docker Compose setup](https://github.com/OpenBHD/OpenBHD-Server/blob/master/DOCKER.md)
 
 ## Launcher {#launcher}
 
-Clone [OpenBHD Launcher](https://github.com/OpenBHD/OpenBHD-Launcher) next to OpenBHD and OpenBHD-Server. Build each project separately. Start `OpenBHD.exe` on Windows or run `python3 launch.py` on Linux.
+Clone [OpenBHD Launcher](https://github.com/OpenBHD/OpenBHD-Launcher) next to OpenBHD and OpenBHD-Server. Build each project separately. Start `OpenBHD.exe` on Windows or run `python3 launch.py` on Linux. The graphical launcher requires Wine on Linux. The game can run directly.
 
 ![Launcher with game path, optional mods and shortcuts for editing and hosting](manual/launcher.webp "Use Browse to select the original game executable.")
 
