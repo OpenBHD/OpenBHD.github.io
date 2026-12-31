@@ -184,6 +184,8 @@ Use `--mode tdm --rotation TDMM_01A,TDMR_01A --players 4` for team play. Connect
 
 For a Linux Wings node, import the [OpenBHD egg](https://github.com/OpenBHD/OpenBHD-Pterodactyl) into a custom nest. Use one private TCP allocation above 1023 and restrict access to trusted players. Disable automatic startup until you have copied your own game archives into the server's `game` directory.
 
+If GHCR denies anonymous pulls, [build the image on the node](https://github.com/OpenBHD/OpenBHD-Pterodactyl#build-on-the-node) and select `~openbhd-egg:local` in the panel.
+
 ## Launcher {#launcher}
 
 Clone [OpenBHD Launcher](https://github.com/OpenBHD/OpenBHD-Launcher) next to OpenBHD and OpenBHD-Server. Build each project separately. Start `OpenBHD.exe` on Windows.
@@ -224,11 +226,13 @@ The [renderer build guide](https://github.com/OpenBHD/OpenBHD-Renderer) covers t
 
 [OpenBHD Weapons](https://github.com/OpenBHD/OpenBHD-Weapons) adds 3D iron sights and picture-in-picture scopes to the original Team Sabre 1.4.0.20 game. It runs in a separate single-player copy on Windows x64 or Wine. The native 64-bit client does not use this installer.
 
+[Download the classic installer](https://github.com/OpenBHD/OpenBHD-Weapons/releases/tag/0.1.0) and check the ZIP against `SHA256SUMS`. For a source build with the latest fixes, see the [build guide](https://github.com/OpenBHD/OpenBHD-Weapons/blob/master/CONTRIBUTING.md).
+
 Create a profile in the original game first. Allow 3 GB for the new copy. Select your original game folder in `OpenBHD-Weapons.exe`, then choose a fresh destination outside it. Run `dfbhd.exe` from the new folder. Hold right click or mouse button 4 to aim. Keep the original installation for multiplayer.
 
 ## Crash reports {#reports}
 
-A crash can leave a one-byte marker on your computer. The report summary names the program, operating system, architecture and fault category. If you choose to send it, Sentry receives the summary with a random event ID and can see your network IP address. The report excludes memory dumps, game files and personal paths.
+A crash can leave a one-byte marker on your computer. The report summary names the program, operating system, architecture and fault category. If you choose to send it, Sentry receives the summary with a random event ID and can see your network IP address. The projects scrub IP addresses, though location may still be inferred. The report excludes memory dumps, game files and personal paths.
 
 On Linux, the marker directory is `$XDG_STATE_HOME/OpenBHD` or `~/.local/state/OpenBHD` by default. Each program has its own file. The launcher offers a review on its next start. Choose **Later** or press **Esc** to keep the report local. Choose **Discard** to clear the marker.
 
@@ -242,7 +246,7 @@ dist/native/BHD64 --crash-report
 dist/openbhd-host --crash-report
 ```
 
-Press Enter to keep the report local, type `DELETE` to discard it or type `SEND` to submit it once. Set `OPENBHD_CRASH_REPORTS=0` before launching to disable crash reporting. For a Linux launcher build without reporting support, run `OPENBHD_REPORTS=0 sh build_linux.sh`.
+Press Enter to keep the report local, type `DELETE` to discard it or type `SEND` to submit it once. Set `OPENBHD_CRASH_REPORTS=0` before launching to disable crash reporting. Set `OPENBHD_REPORTS=0` before building the client, launcher or native host to remove the reporter. See the [offline tests](https://github.com/OpenBHD/OpenBHD/blob/master/CRASHES.md).
 
 ## Troubleshooting {#testing}
 
