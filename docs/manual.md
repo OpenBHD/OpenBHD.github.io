@@ -9,7 +9,7 @@ Sign in to GitHub and open the latest run with a successful **build** job in the
 - [Client and editor](https://github.com/OpenBHD/OpenBHD/actions/workflows/nightly.yml) for Windows and Linux x64. Extract the archive for your system and rename the BHD-Editor folder to **OpenBHD**.
 - [Launcher](https://github.com/OpenBHD/OpenBHD-Launcher/actions/workflows/nightly.yml) for Windows and Linux. Extract its files into **OpenBHD-Launcher**.
 - [Dedicated server](https://github.com/OpenBHD/OpenBHD-Server/actions/workflows/nightly.yml) for hosting. Extract the archive for your system to get **OpenBHD-Server**.
-- [Renderer](https://github.com/OpenBHD/OpenBHD-Renderer/actions/workflows/nightly.yml) for the original Windows game. The native Linux client already includes its Vulkan renderer.
+- [Renderer](https://github.com/OpenBHD/OpenBHD-Renderer/actions/workflows/nightly.yml) for the original Windows game. OpenBHD client builds for Windows and Linux already include Vulkan support.
 
 Keep these folders beside one another. See [Launcher setup](#launcher) for desktop dependencies. Nightlies are development builds. Each project checks for changes daily and keeps artifacts for 14 days. A skipped build means that commit already passed.
 
@@ -31,13 +31,18 @@ Install Git and Python 3.13 with the Python launcher. In Visual Studio Installer
 
 ```bat
 git clone https://github.com/OpenBHD/OpenBHD.git
+git clone https://github.com/OpenBHD/OpenBHD-Renderer.git
 cd OpenBHD
 py -3 -m pip install Pillow
+py -3 native\fetch_vulkan_msvc.py
+set BHD_VULKAN=1
 build.cmd
 dist\native\BHD64.exe
 ```
 
 Select the original `dfbhd.exe` when prompted. For enhanced graphics, close the client and run `dist\native\Enhanced.cmd`.
+
+Run the SDK download once. Keep `SDL3.dll` and `SDL3-LICENSE.txt` beside `BHD64.exe`. For a standalone software build, skip the renderer and SDK downloads and run `set BHD_VULKAN=0` before `build.cmd`.
 
 ## Build on Linux {#linux}
 
@@ -54,7 +59,7 @@ dist/native/BHD64 --enhanced "$HOME/Games/Delta Force Black Hawk Down" BH13
 
 Replace the example path with your game folder. The x64 client runs directly on Wayland and X11. Use **F** for the map, **F5** to save, **F9** to load and **F11** for fullscreen. The Windows settings and save browser are still separate.
 
-The Linux client uses Vulkan for mesh rendering, depth testing, materials and display. Terrain, water composition and the HUD still run on the CPU. The native client runs without the Windows bridge.
+Both clients keep the scene on the GPU through lighting, reflections, particles, night vision and weapon optics. The CPU prepares visible geometry, terrain samples, wave data and HUD artwork. The native client runs without the Windows bridge.
 
 Set `BHD_MESHES=cpu` to compare software geometry with the same Vulkan display. Set `BHD_VIDEO=software` to bypass Vulkan entirely. For a software build, skip the renderer checkout and run `BHD_VULKAN=0 sh native/build_linux.sh`. Set `BHD_MUTE=1` to silence game audio.
 
@@ -169,7 +174,7 @@ Choose **Play classic** or **Play enhanced** to run the 64-bit client. If a tool
 
 ## Vulkan renderer {#renderer}
 
-On Linux the client links the rendering code directly. Set `BHD_VIDEO=vulkan` to require Vulkan at startup. The console reports `Vulkan geometry` when mesh rendering is active.
+Both x64 clients link the renderer directly. Set `BHD_VIDEO=vulkan` to require Vulkan at startup. The Linux console reports `Vulkan geometry` when mesh rendering is active.
 
 The [renderer build guide](https://github.com/OpenBHD/OpenBHD-Renderer) covers the original 32-bit game, DXVK and the separate 64-bit worker. Test these changes in a disposable copy of the game.
 
