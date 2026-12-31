@@ -1,0 +1,10 @@
+{
+  "name": "openbhd-site-checks",
+  "private": true,
+  "scripts": {
+    "test": "lhci collect && lhci upload && lhci assert"
+  },
+  "devDependencies": {
+    "@lhci/cli": "0.18.0"
+  }
+}
