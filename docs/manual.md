@@ -18,9 +18,10 @@ Select the original `dfbhd.exe` when prompted. For enhanced graphics, close the 
 
 ## Build on Linux {#linux}
 
-Install Git, a C++17 compiler, Make, pkg-config, Python 3 with Pillow, SDL 3.2 or newer with development headers, glslangValidator and a Vulkan driver. Clone both repositories into the same directory.
+On Ubuntu 26.04, install a Vulkan driver for your GPU. Then install the build tools and clone both repositories into the same directory.
 
 ```sh
+sudo apt install git g++ make pkg-config python3-pil libsdl3-dev glslang-tools
 git clone https://github.com/OpenBHD/OpenBHD.git
 git clone https://github.com/OpenBHD/OpenBHD-Renderer.git
 cd OpenBHD
@@ -121,10 +122,10 @@ Clone [OpenBHD Launcher](https://github.com/OpenBHD/OpenBHD-Launcher) next to Op
 
 ### Linux desktop
 
-The Linux launcher runs on X11 and Wayland. On Ubuntu, run these commands from the launcher directory.
+The Linux launcher runs on X11 and Wayland. On Ubuntu 26.04, run these commands from the launcher directory.
 
 ```sh
-sudo apt install python3-gi gir1.2-gtk-3.0 gir1.2-ayatanaappindicator3-0.1
+sudo apt install python3-gi gir1.2-gtk-3.0 librsvg2-common gir1.2-ayatanaappindicator3-0.1
 python3 install_desktop.py
 python3 launch.py
 ```
