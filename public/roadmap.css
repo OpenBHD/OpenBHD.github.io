@@ -30,3 +30,9 @@ summary strong{grid-column:1/-1;grid-row:2}
 }
 summary span::after{content:"";display:inline-block;width:10px;height:12px;margin-left:14px;background:url(icons/chevron-right.svg) center/contain no-repeat}
 details[open] summary span::after{transform:rotate(90deg)}
+@media(max-width:580px){
+  .overview,.report{padding-block:32px}
+  .overview{gap:24px}
+  .overview h1,.summary strong{font-size:52px}
+  .metrics{margin-bottom:36px}
+}

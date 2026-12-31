@@ -22,9 +22,9 @@ class Check(HTMLParser):
             if key in data:
                 target = urlsplit(data[key])
                 if target.scheme:
-                    assert target.scheme == 'https'
+                    assert target.scheme == 'https' or data[key] == 'mailto:openbhd@fastmail.com'
                     continue
-                links.append((target.path or page, target.fragment))
+                links.append((target.path.lstrip("/") or page, target.fragment))
 
 
 for path in root.glob('*.html'):
@@ -42,3 +42,11 @@ assert len(set(codes)) == len(codes) >= 4
 for code in codes:
     image = (root / (code + '.webp')).read_bytes()
     assert image[:4] == b'RIFF' and image[8:12] == b'WEBP' and len(image) < 600_000, code
+    compact = (root / 'compact' / (code + '.webp')).read_bytes()
+    assert compact[8:12] == b'WEBP' and len(compact) < len(image), code
+
+for page in ('index.html', 'docs.html', 'roadmap.html'):
+    html = (root / page).read_text(encoding='utf-8')
+    mark = 'icons/book-open.svg' if page == 'docs.html' else 'mark.svg'
+    assert f'<a class="brand" href="./"><img src="{mark}"' in html, page
+    assert 'mailto:openbhd@fastmail.com' in html, page

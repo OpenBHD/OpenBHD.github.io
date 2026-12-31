@@ -12,7 +12,7 @@ nav,footer,.brand,figcaption,.actions{display:flex;align-items:center;gap:clamp(
 nav{height:75px;font-size:15px;font-weight:bold}
 nav a{text-decoration:none}
 nav [aria-current]{color:var(--gold)}
-.brand{margin-right:auto;font:800 28px Barlow,sans-serif;gap:10px;text-transform:uppercase}
+.brand{margin-right:auto;font:800 28px Barlow,sans-serif;gap:10px;text-transform:uppercase;white-space:nowrap}
 .hero{background:linear-gradient(105deg,#171a16b0,transparent),url(contours.svg) center/cover,#262a23;border-block:1px solid #ffffff21}
 .spread,.field,.docs{display:grid;align-items:center;grid-template-columns:34fr 60fr;gap:5%;padding:clamp(44px,5vw,88px) 0}
 small,.guides span{font:700 13px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.12em}
@@ -28,8 +28,8 @@ figure{margin:0;min-width:0;background:#141612;box-shadow:0 18px 36px #0004}
 #photo{cursor:zoom-in}
 figcaption{justify-content:space-between;gap:8px;padding:9px 13px 9px 20px;font-size:15px}
 #code{margin-right:16px;border-right:1px solid #ffffff42;padding-right:16px}
-.controls{white-space:nowrap}
-button{cursor:pointer;background:none;color:white;border:1px solid #55584c;padding:0;width:42px;height:40px;margin-left:6px}
+.controls:not([hidden]){display:flex;gap:6px}
+button{cursor:pointer;background:none;color:white;border:1px solid #55584c;padding:0;width:42px;height:40px;margin-left:0}
 button:hover{background:var(--gold);color:var(--ink)}
 button img{width:15px;height:16px;vertical-align:middle}
 .github, .platforms, .platforms a{display:flex;align-items:center}
@@ -39,8 +39,7 @@ button img{width:15px;height:16px;vertical-align:middle}
 .github:hover{background:var(--gold)}
 .platforms{margin-top:25px;gap:22px;font-size:14px;color:#d3d4c9}
 .platforms a{gap:9px;text-decoration:none}
-.platforms a:hover img,.brand img,.github:hover img{filter:brightness(0) saturate(100%) invert(82%) sepia(72%) saturate(1145%) hue-rotate(326deg)}
-.github:hover img{filter:none}
+.platforms a:hover img,.brand img[src*="book-open"]{filter:brightness(0) saturate(100%) invert(82%) sepia(72%) saturate(1145%) hue-rotate(326deg)}
 .paper{background:var(--paper);color:var(--ink);border-top:4px solid var(--gold)}
 .paper small,.guides span{color:#795416}
 .paper a:hover{color:#895300}
@@ -69,31 +68,55 @@ aside small{width:100%}
 @media(max-width:580px){
 nav{height:60px;font-size:13px;gap:14px}
 .brand{font-size:21px;gap:6px}
-.brand img{width:23px}
+.brand img{width:23px;height:23px}
 
-.spread{padding:30px 0 22px;gap:26px}
+.spread{padding:30px 0 0;gap:26px}
 .intro h1{margin:6px 0 14px;font-size:19vw}
 .intro p{font-size:16px}
 .actions{margin-top:22px}
 small{font-size:11px}
 .button{font-size:19px;padding:15px 18px}
-figure{margin-inline:-5.55%}
+.hero figure{margin-inline:-5.55%}
 figcaption{font-size:14px;padding:10px 4%}
 #code{display:block;border:0}
-footer{font-size:12px}
+footer{font-size:14px}
 .guides a{font-size:23px}
 }
 
 @media(max-width:700px){
 nav{font-size:13px;gap:12px}
-.github img{width:22px}
+.github img{width:22px;height:22px}
 figcaption strong{display:block}
 #code{border:0}
 .platforms{font-size:13px;gap:16px}
 }
 @media(max-width:420px){
-.brand img{display:none}
-nav{gap:9px;font-size:12px}
+.brand img{width:20px;height:20px}
+nav{gap:clamp(7px,2.6vw,11px);font-size:12px}
 .github{padding:3px}
-button{width:35px;margin-left:2px}
+button{width:36px;margin-left:0}
+}
+
+nav a{display:flex;align-items:center;min-height:44px}
+footer div{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+footer strong{font:800 22px Barlow,sans-serif;text-transform:uppercase}
+footer span{color:#d3d4c9}
+@media(max-width:900px){
+  footer{align-items:start;flex-direction:column;gap:16px}
+}
+@media(max-width:580px){
+  footer div{gap:8px 18px}
+  footer a{padding-block:6px}
+  .field,.docs{padding-block:32px}
+  .field h2{margin-bottom:16px;font-size:39px}
+  .platforms{margin-top:18px}
+  .guides small{margin-block:0 14px}
+  .guides a{padding-block:15px}
+  .docs aside{border-bottom:1px solid #b9b6a6;padding-bottom:22px}
+}
+@media(max-width:360px){
+  .brand{font-size:18px}
+  .actions{gap:16px}
+  .github{padding:1px}
+  .controls:not([hidden]){gap:4px}
 }

@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Build the OpenBHD 64-bit game client, create missions and host multiplayer matches in Black Hawk Down and Team Sabre.">
 <meta property="og:image" content="https://openbhd.github.io/BH13.webp">
-<link rel="icon" href="icons/helicopter.svg">
+<link rel="icon" href="mark.svg">
 <link rel="preload" href="barlow.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script defer src="gallery.js"></script>
@@ -12,8 +12,8 @@
 <body>
 <a class="skip" href="#content">Skip navigation</a>
 <header><nav class="wrap">
-<a class="brand" href="./"><img src="icons/helicopter.svg" alt="" width="31" height="31">OpenBHD</a>
-<a href="docs.html">Documentation</a>
+<a class="brand" href="./"><img src="mark.svg" alt="" width="31" height="31">OpenBHD</a>
+<a href="docs.html">Field manual</a>
 <a class="road" href="roadmap.html">Roadmap</a>
 <a class="github" href="https://github.com/OpenBHD" aria-label="OpenBHD on GitHub" title="OpenBHD on GitHub"><img width="26" height="26" src="icons/github.svg" alt=""></a>
 </nav></header>
@@ -29,7 +29,7 @@
 <a href="docs.html#linux"><img width="19" height="19" src="icons/linux.svg" alt="">Linux x64</a>
 </div></div>
 <figure aria-label="Campaign screenshots">
-<a id="photo" href="BH13.webp" title="Open full screenshot"><img id="shot" src="BH13.webp" width="1920" height="1080" fetchpriority="high" alt="Flying alongside another helicopter over the desert in Diplomatic Immunity"></a>
+<a id="photo" href="BH13.webp" title="Open full screenshot"><img id="shot" sizes="(max-width: 960px) 100vw, (max-width: 1600px) 55vw, 873px" srcset="compact/BH13.webp 960w, BH13.webp 1920w" src="BH13.webp" width="1920" height="1080" fetchpriority="high" alt="Flying alongside another helicopter over the desert in Diplomatic Immunity"></a>
 <figcaption>
 <div aria-live="polite"><small id="code">BH13</small><strong id="mission">Diplomatic Immunity</strong></div>
 <div class="controls" hidden>
@@ -51,5 +51,7 @@
 <a href="docs.html#editor"><span>04</span>Open the mission editor</a>
 </div></div></section>
 </main>
-<footer class="wrap"><span>Independent community project</span><a href="https://github.com/OpenBHD/OpenBHD/issues">Report an issue</a></footer>
+<footer class="wrap"><div><strong>OpenBHD</strong><span>Independent community project</span></div>
+<div><a href="https://github.com/OpenBHD/OpenBHD/blob/master/CONTRIBUTING.md">Contribute</a><a href="https://github.com/OpenBHD/OpenBHD/issues">Report an issue</a>
+<a href="mailto:openbhd@fastmail.com">openbhd@fastmail.com</a></div></footer>
 </body></html>

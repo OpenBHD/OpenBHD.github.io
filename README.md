@@ -36,3 +36,9 @@ c++ -std=c++17 -O2 tools/gallery.cpp -lwebp -o /tmp/openbhd-gallery
 Review the frame before moving it into `public`. Keep raw captures outside the repository.
 
 The controls, platform marks and navigation icons come from [Font Awesome Free 6.7.2](https://github.com/FortAwesome/Font-Awesome/tree/6.7.2/svgs) under [CC BY 4.0](public/icons/LICENSE.txt). The SVG files are unmodified. CSS changes their display colours.
+
+The original gold Delta mark is in `public/mark.svg`. The manual uses the open book from Font Awesome. Generate the compact version of each new gallery capture with ImageMagick.
+
+```sh
+magick public/TS11.webp -resize 960x540 -quality 82 public/compact/TS11.webp
+```

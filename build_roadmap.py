@@ -11,6 +11,7 @@ header = home.split('<main')[0].replace('src="gallery.js"', 'src="roadmap.js"')
 header = header.replace('class="road"', 'class="road" aria-current="page"')
 header = re.sub('<title>.*?</title>', '<title>OpenBHD | Roadmap</title>', header)
 header = header.replace('</head>', '<link rel="stylesheet" href="roadmap.css"></head>')
+header = re.sub(r'<meta name="description".*?>', '<meta name="description" content="Track OpenBHD test coverage and compare mission behaviour across Black Hawk Down and Team Sabre.">', header)
 footer = home[home.index('<footer'):]
 checks, missions = [], []
 for line in source.splitlines():

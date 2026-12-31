@@ -32,7 +32,13 @@ def illustration(line):
     if not match or not (PUBLIC / match[2]).is_file():
         raise ValueError(f"Invalid illustration {line!r}")
     alt, path, caption = match.groups()
-    return (f'<figure><a href="{path}"><img src="{path}" alt="{escape(alt)}"></a>'
+    with (PUBLIC / path).open("rb") as file:
+        header = file.read(30)
+    if header[12:16] != b"VP8 " or header[23:26] != b"\x9d\x01\x2a":
+        raise ValueError(f"Expected a lossy WebP screenshot: {path}")
+    width = int.from_bytes(header[26:28], "little") & 0x3fff
+    height = int.from_bytes(header[28:30], "little") & 0x3fff
+    return (f'<figure><a href="{path}"><img width="{width}" height="{height}" loading="lazy" decoding="async" src="{path}" alt="{escape(alt)}"></a>'
             f'<figcaption>{escape(caption)}</figcaption></figure>')
 
 
@@ -84,6 +90,8 @@ def build():
     header = home[:home.index("</header>") + len("</header>")]
     header = re.sub(r"<title>.*?</title>", "<title>OpenBHD | Documentation</title>", header)
     header = re.sub(r'<script[^>]*src="gallery\.js"[^>]*></script>', "", header)
+    header = header.replace('mark.svg', 'icons/book-open.svg')
+    header = re.sub(r'<meta name="description".*?>', '<meta name="description" content="Build OpenBHD on Windows or Linux, start a LAN game and use the mission editor.">', header)
     header = header.replace('href="docs.html"', 'aria-current="page" href="docs.html"')
     header = header.replace("</head>", '<link rel="stylesheet" href="manual.css"></head>')
     footer = home[home.index("<footer"):]

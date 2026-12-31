@@ -13,6 +13,7 @@ function step(delta) {
   const [code, name, alt] = shots[current];
   const image = document.querySelector('#shot');
   image.alt = alt;
+  image.srcset = 'compact/' + code + '.webp 960w, ' + code + '.webp 1920w';
   image.src = code + '.webp';
   document.querySelector('#photo').href = image.src;
   document.querySelector('#mission').textContent = name;
