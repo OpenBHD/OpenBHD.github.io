@@ -20,7 +20,7 @@ def inline(text):
         elif bold:
             parts.append(f"<strong>{escape(bold)}</strong>")
         else:
-            if not re.fullmatch(r"https://[^\s]+|#[a-z0-9-]+", url):
+            if not re.fullmatch(r"https://[^\s]+|(?:roadmap\.html)?#[a-z0-9-]+", url):
                 raise ValueError(f"Invalid manual link {url!r}")
             parts.append(f'<a href="{escape(url)}">{escape(label)}</a>')
         end = match.end()

@@ -33,14 +33,15 @@ parts = [header, f"""
 for name, count, pct in checks:
     parts.append(f'<div><strong>{name}</strong><span>{count}</span>'
                  f'<progress value="{pct}" max="100" aria-label="{name}">{pct}%</progress></div>')
-parts.append("""</div>
+parts.append(f"""</div>
 <h2 id="campaigns">Mission checks</h2>
 <p>Choose a mission to see what needs testing next. BMS measures the event rules the engine can read. WAC counts the script blocks it skips. A mission can still stall with every rule loaded.</p>
+<p>Testing a mission? Start with its next check and <a href="docs.html#contribute">report the first difference</a> you see.</p>
 <div id="filters" hidden>
 <label>Campaign<select id="campaign"><option value="">All maps</option>
 <option value="BH">Black Hawk Down</option><option value="TS">Team Sabre</option></select></label>
 <label>Mission<input id="search" type="search" placeholder="Name or ID"></label>
-<output aria-live="polite">28 maps</output></div>
+<output aria-live="polite">{len(missions)} maps</output></div>
 <div class="missions">""")
 for code, title, percent, skipped, disabled, note in missions:
     parts.append(f"""<details id="{code}">
