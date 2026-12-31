@@ -152,21 +152,23 @@ Clone [OpenBHD Launcher](https://github.com/OpenBHD/OpenBHD-Launcher) next to Op
 
 ### Linux desktop
 
-The Linux launcher runs on X11 and Wayland. On Ubuntu 26.04, run these commands from the launcher directory.
+The C++ launcher connects directly to X11 or Wayland. For a prebuilt nightly, extract the archive and run `./OpenBHD`. To build from source on Ubuntu 26.04, run these commands from the launcher directory.
 
 ```sh
-sudo apt install python3-gi gir1.2-gtk-3.0 librsvg2-common gir1.2-ayatanaappindicator3-0.1
-python3 install_desktop.py
-python3 launch.py
+sudo apt install g++ pkg-config libx11-dev libwayland-dev wayland-protocols libxkbcommon-dev \
+  libfontconfig-dev libfreetype-dev libpng-dev libsystemd-dev libjson-c-dev fonts-liberation
+sh build_linux.sh
+./OpenBHD --install
+./OpenBHD
 ```
 
-The desktop installer adds **OpenBHD** to your applications menu. You can skip it or remove the entry with `python3 install_desktop.py --remove`. Select the game folder containing `dfbhd.exe`. Use **Hide to tray** on desktops with an active indicator host. Use **Mute game** to silence the native client.
+The desktop installer adds **OpenBHD** to your applications menu. You can skip it or remove the entry with `./OpenBHD --remove`. Select the game folder containing `dfbhd.exe`. Use **Hide to tray** on desktops with an active indicator host. Use **Mute game** to silence the native client.
 
 ![Linux launcher with the mission list, game settings and LAN controls](manual/linux.webp "Select a mission, set the resolution and choose Play Classic or Play Enhanced.")
 
 Open **Missions** to host or join native games. **LAN Servers** searches for retail co-op sessions. Select a server, choose **Join Retail** and finish joining in the game. **Mods** shares its settings with the Windows launcher. Retail actions require Wine and the matching Windows launcher executable.
 
-The Windows interface shown below remains available with `python3 launch.py --wine` for the original game and its mods.
+The Windows interface shown below remains available with `./OpenBHD --wine` for the original game and its mods.
 
 ![Launcher with game path, optional mods and shortcuts for editing and hosting](manual/launcher.webp "Use Browse to select the original game executable.")
 
