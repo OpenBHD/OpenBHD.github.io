@@ -73,3 +73,5 @@ magick public/TS11.webp -resize 960x540 -quality 82 public/compact/TS11.webp
 ```
 
 The roadmap build also renders the home page, sitemap, robots.txt and both llms.txt files. Edit the home page in `docs/home.html`. The hero and roadmap share one score.
+
+[Open issues](https://github.com/OpenBHD/OpenBHD.github.io/issues) · [How to contribute](CONTRIBUTING.md)

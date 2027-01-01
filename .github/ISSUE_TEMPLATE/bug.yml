@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a crash or difference from the original game.
+body:
+  - type: input
+    id: build
+    attributes:
+      label: Version or commit and environment
+      description: Include the page URL, browser, screen width and steps to reproduce.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Give the shortest sequence that shows the problem. Remove credentials, private paths and game files.
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Expected and actual results
+      description: Where did the behavior first differ?
+    validations:
+      required: true
