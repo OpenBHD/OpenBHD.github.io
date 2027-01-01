@@ -45,6 +45,18 @@ for code in codes:
     compact = (root / 'compact' / (code + '.webp')).read_bytes()
     assert compact[8:12] == b'WEBP' and len(compact) < len(image), code
 
+# The same four editor views should be reachable without JavaScript.
+for page in ('index.html', 'docs.html'):
+    html = (root / page).read_text(encoding='utf-8')
+    assert html.count('src="editor-gallery.js"') == 1
+    assert html.count('<dialog class="viewer"') == 1
+    for view in ('editor', 'editor-classic', 'navigation', 'editor-playtest'):
+        path = f'manual/{view}.webp'
+        assert f'href="{path}"' in html, (page, path)
+        assert re.search(fr'<img [^>]*src="{re.escape(path)}" alt="[^"]+"', html), (page, path)
+        image = (root / path).read_bytes()
+        assert image[8:12] == b'WEBP' and len(image) < 600_000, path
+
 for page in ('index.html', 'docs.html', 'privacy.html', 'roadmap.html'):
     html = (root / page).read_text(encoding='utf-8')
     mark = 'icons/book-open.svg' if page == 'docs.html' else 'mark.svg'

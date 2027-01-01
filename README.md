@@ -4,7 +4,7 @@ The project site and field manual live at [openbhd.github.io](https://openbhd.gi
 
 ## Features
 
-- [Home](https://openbhd.github.io/#features) shows campaign screenshots and links to a full-size editor screenshot.
+- [Home](https://openbhd.github.io/#features) shows campaign screenshots and a gallery of mission editor views.
 - The [field manual](https://openbhd.github.io/docs.html) covers downloads, controls, the editor, LAN games and mods.
 - The [roadmap](https://openbhd.github.io/roadmap.html) shows how many events load in each mission. The same build generates the progress badge for the engine README.
 
@@ -63,7 +63,7 @@ Review the frame before moving it into `public`. Keep raw captures outside the r
 
 The controls, platform marks and navigation icons come from [Font Awesome Free 6.7.2](https://github.com/FortAwesome/Font-Awesome/tree/6.7.2/svgs) under [CC BY 4.0](public/icons/LICENSE.txt). The SVG files are unmodified. CSS changes their display colours.
 
-The editor showcase uses a full-size WebP capture from [OpenBHD Editor](https://github.com/OpenBHD/OpenBHD-Editor) in `public/manual/editor.webp`. Keep the editor's 16:10 aspect ratio. Inspect every capture for personal paths or private data before adding it.
+The editor showcase uses 1440 by 900 WebP screenshots from [OpenBHD Editor](https://github.com/OpenBHD/OpenBHD-Editor). Keep `editor.webp`, `editor-classic.webp`, `navigation.webp` and `editor-playtest.webp` in `public/manual`. Consecutive screenshots in the field manual appear in pairs on wider screens. Inspect every capture for personal paths or private data before adding it.
 
 The original gold Delta mark is in `public/mark.svg`. The manual uses the open book from Font Awesome. Generate the compact version of each new gallery capture with ImageMagick.
 

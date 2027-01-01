@@ -80,7 +80,13 @@ def render(source):
         else:
             blocks.append(f"<p>{inline(line)}</p>")
     contents = "\n".join(f'<a href="#{k}">{v}</a>' for k, v in sections.items())
-    return contents, "\n".join(blocks)
+    # Pair consecutive screenshots without allowing raw markup in the manual.
+    paired = []
+    for block in blocks:
+        if block.startswith("<figure>") and paired and paired[-1].startswith("<figure>"):
+            block = '<div class="screenshots">' + paired.pop() + block + '</div>'
+        paired.append(block)
+    return contents, "\n".join(paired)
 
 
 def build(name, output, title, description):
@@ -96,7 +102,7 @@ def build(name, output, title, description):
         header = header.replace('mark.svg', 'icons/book-open.svg')
         header = header.replace('href="docs.html"', 'aria-current="page" href="docs.html"')
     header = header.replace("</head>", '<link rel="stylesheet" href="manual.css"></head>')
-    footer = home[home.index("<footer"):]
+    footer = home[home.index('<dialog class="viewer"' if output == "docs.html" else "<footer"):]
     page = f"""{header}
 <main class="paper" id="content"><div class="wrap docs">
 <aside aria-label="Contents"><small>Contents</small>

@@ -67,15 +67,31 @@ Download the [mission editor](https://github.com/OpenBHD/OpenBHD-Editor/actions/
 
 Start the editor from your desktop or run **OpenBHD-Editor** in the portable version’s **dist** folder. Choose **File > Campaign**, select the folder containing **dfbhd.exe** and pick a mission. Press **Ctrl+Shift+S** to save a copy in a new folder outside the game. Choose **File > Open** to return to your saved **.bms** mission.
 
-![The terrain brush over the beach at Marka Breakdown](manual/editor.webp "Select an object and press F to center the camera on it.")
+### Work on the map
+
+Choose **Scene > Terrain brush** to shape the ground. For a second camera, open **Window > Split view**. Under **Tools > Objects**, choose **Tree** to group objects by model.
+
+![Terrain brush over the 3D map in the dark editor theme](manual/editor.webp "Select an object and press F to center the camera on it.")
+![Classic light theme with two views and the object tree on the right](manual/editor-classic.webp "Use Window > Move tools to other side to put the object tree on the right.")
 
 - Drag with the right mouse button to orbit, drag with the middle button to pan and scroll to zoom.
 - Use **Move**, **Rotate** and **Height** to position an object. Press **Ctrl+D** to duplicate it or **Ctrl+Z** to undo a change.
 - Press **Ctrl+E** to edit the **.wac** script next to your saved mission. Press **Ctrl+S** to save the script and **Esc** to return to the map.
 
-Open **Tools > Navigation** and click a point to see where a patrol can go next. Press **Tab** to switch between the map and a 3D view. Under **Graphics and weather**, try a night sky and check how far you can see from the player start.
+Open **Scene > Navigation** and click a point to see where a patrol can go next. Press **Tab** to switch between the map and a 3D view. Under **Graphics and weather**, try a night sky and check how far you can see from the player start.
+
+### Test a mission
+
+Press **F7** to play in the editor viewport or **Shift+F7** to start in fullscreen. Click in the view to take control. Move with **WASD**, aim with the right mouse button and fire with the left.
+
+- Press **P** to pause or resume. While paused, press **F10** to advance one step.
+- Press **F6** to restart or **F11** to switch between fullscreen and the viewport.
+- Press **Esc** to release the mouse. If the mouse is already free, **Esc** stops the test and returns to editing.
+
+To try your saved mission in the OpenBHD client, choose **File > Playtest**. If an objective stalls, open **Tools > Mission debugger** to step through the events.
 
 ![Patrol paths around buildings in Marka Breakdown](manual/navigation.webp "Turn on Node focus to follow one path through a busy area.")
+![First-person mission test with live mission status](manual/editor-playtest.webp "Check the starting position and watch for the first objective.")
 
 Keep the whole folder together. For example, **Patrol.bms** holds the mission, **Patrol.bms.base** identifies the original campaign map, **Patrol.wac** holds its script and **Patrol.land** stores terrain changes. A mission without a script or terrain edits may have fewer files.
 

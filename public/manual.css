@@ -25,3 +25,7 @@
   .docs ul { padding-left: 1.2rem }
 }
 .docs figure img{height:auto}
+.screenshots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-block:1.5rem}
+.docs .screenshots figure{margin:0}
+.docs .screenshots a:hover img{outline:2px solid #895300}
+@media(max-width:650px){.screenshots{grid-template-columns:1fr}}
