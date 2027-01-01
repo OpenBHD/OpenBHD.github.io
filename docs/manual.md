@@ -82,6 +82,17 @@ Choose **Scene > Terrain brush** to shape the ground. Use **Window > Split view*
 
 Open **Scene > Navigation** and click a point to see where a patrol can go next. Press **Tab** to switch between the map and a 3D view. Under **Graphics and weather**, try a night sky and check how far you can see from the player start.
 
+### Plan a patrol
+
+Press **Ctrl+K** to find a tool. Press Enter to open it or Tab to change its shortcut.
+
+Choose **Map editor** to start a mission on the current terrain. Press **H** to check for steep slopes or see where buildings and vehicles cluster.
+
+Select a vehicle and open **Scene > Waypoints**. Follow the gold arrows to check the route. Select a point and choose **Wait and resume** to add a timed stop. Set the delay and speed, then click **Add wait and resume events**. The stop happens on the first visit.
+
+![Object density across a campaign map](manual/heatmaps.webp "Hover over a cell to count the objects inside it.")
+![Vehicle route with a timed stop](manual/waypoints.webp "Select a numbered point to change its arrival radius.")
+
 ### Test a mission
 
 Press **F7** to play in the editor viewport or **Shift+F7** to start in fullscreen. Click in the view to take control. Move with **WASD**, aim with the right mouse button and fire with the left.
