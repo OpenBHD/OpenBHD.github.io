@@ -63,15 +63,19 @@ For a separate host, download the [dedicated server](https://github.com/OpenBHD/
 
 ## Mission editor {#editor}
 
-Download the [mission editor](https://github.com/OpenBHD/OpenBHD-Editor/actions/workflows/build.yml) separately. Choose a successful build on **master** and download the package for your system under **Artifacts**. Extract both ZIP files and place **OpenBHD-Editor** beside **OpenBHD-Launcher**.
+Download the [mission editor](https://github.com/OpenBHD/OpenBHD-Editor/actions/workflows/build.yml) separately. Choose a successful build on **master** and download the package for your system under **Artifacts**. Extract the download. Use the Windows installer, Linux AppImage or Flatpak. For the portable version, extract the inner ZIP and place **OpenBHD-Editor** beside **OpenBHD-Launcher**.
 
-Start the editor from the launcher or run **OpenBHD-Editor** in the editor’s **dist** folder. Choose **File > Campaign**, select the folder containing **dfbhd.exe** and pick a mission. Press **Ctrl+Shift+S** to save a copy in a new folder outside the game. Choose **File > Open** to return to your saved **.bms** mission.
+Start the editor from your desktop or run **OpenBHD-Editor** in the portable version’s **dist** folder. Choose **File > Campaign**, select the folder containing **dfbhd.exe** and pick a mission. Press **Ctrl+Shift+S** to save a copy in a new folder outside the game. Choose **File > Open** to return to your saved **.bms** mission.
 
-![An aerial view of Marka Breakdown in the desktop mission editor](manual/editor.webp "Select an object and press F to center the camera on it.")
+![The terrain brush over the beach at Marka Breakdown](manual/editor.webp "Select an object and press F to center the camera on it.")
 
 - Drag with the right mouse button to orbit, drag with the middle button to pan and scroll to zoom.
 - Use **Move**, **Rotate** and **Height** to position an object. Press **Ctrl+D** to duplicate it or **Ctrl+Z** to undo a change.
 - Press **Ctrl+E** to edit the **.wac** script next to your saved mission. Press **Ctrl+S** to save the script and **Esc** to return to the map.
+
+Open **Tools > Navigation** and click a point to see where a patrol can go next. Press **Tab** to switch between the map and a 3D view. Under **Graphics and weather**, try a night sky and check how far you can see from the player start.
+
+![Patrol paths around buildings in Marka Breakdown](manual/navigation.webp "Turn on Node focus to follow one path through a busy area.")
 
 Keep the whole folder together. For example, **Patrol.bms** holds the mission, **Patrol.bms.base** identifies the original campaign map, **Patrol.wac** holds its script and **Patrol.land** stores terrain changes. A mission without a script or terrain edits may have fewer files.
 

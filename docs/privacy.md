@@ -50,6 +50,10 @@ The Fluxer invite opens an external service. The site loads the chat icon locall
 
 The desktop editor reads local game files and writes the missions and scripts you save. It stores your appearance preference in your operating system’s application data folder. Copying script text puts it on the system clipboard. Your operating system may keep or sync clipboard history. Check scripts and screenshots for personal information before sharing them.
 
+Local history is optional. It keeps copies of selected project files on your computer, including earlier versions of files you change or remove. The editor does not push this history to a server.
+
+Editor crash reports are off by default. If you enable capture in a supported build, the editor may save a crash category for review on the next launch. Only **Send report** shares the category, application, operating system, processor architecture and a random event ID with Sentry. Sentry receives the connection IP address. No project files or memory dumps are attached. Choose **Discard** to delete the local marker.
+
 The Weapons installer creates a separate local game copy with its own profile and saves. Third-party mods, the original game and external hosting panels may have separate network and storage behaviour.
 
 ## Crash reports {#reports}
