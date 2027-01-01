@@ -104,7 +104,7 @@ def frame(output, title, description):
 
 
 def build_editor():
-    version = "0.1.0"
+    version = "0.2.0"
     header, footer = frame("editor.html", "Mission editor",
         "Download OpenBHD Editor for Windows or Linux. Create missions, edit terrain and test patrol routes for Black Hawk Down and Team Sabre.")
     header = header.replace('href="editor.html"', 'aria-current="page" href="editor.html"')

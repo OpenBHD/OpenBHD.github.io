@@ -65,7 +65,7 @@ For a separate host, download the [dedicated server](https://github.com/OpenBHD/
 
 Choose a [mission editor download](editor.html#downloads) for Windows or Linux. Run the Windows installer or follow the [Linux instructions](editor.html#setup). For a portable install, extract the ZIP and place **OpenBHD-Editor** beside **OpenBHD-Launcher**.
 
-Start the editor from your desktop or run **OpenBHD-Editor** in the portable version’s **dist** folder. Choose **File > Campaign**, select the folder containing **dfbhd.exe** and pick a mission. Press **Ctrl+Shift+S** to save a copy in a new folder outside the game. Choose **File > Open** to return to your saved **.bms** mission.
+Start the editor from your desktop or run **OpenBHD-Editor** in the portable version’s **dist** folder. Drop the folder containing **resource.pff** and **localres.pff** into the window or choose **Select BHD folder**. Pick an installed mission. Press **Ctrl+Shift+S** to save a copy in a new folder outside the game. Choose **File > Open** to return to your saved **.bms** mission.
 
 ### Work on the map
 
@@ -86,7 +86,9 @@ Open **Scene > Navigation** and click a point to see where a patrol can go next.
 
 Press **Ctrl+K** to find a tool. Press Enter to open it or Tab to change its shortcut.
 
-Choose **Map editor** to start a mission on the current terrain. Press **H** to check for steep slopes or see where buildings and vehicles cluster.
+Choose **New mission** for an empty level with one player start. **New map** can level a 96 m square around the start. Terrain changes are stored in an OpenBHD overlay. **New mod** creates an assets folder and opens Mod manager.
+
+Choose **Map editor** to inspect the level. Press **H** to check for steep slopes or see where buildings and vehicles cluster.
 
 Select a vehicle and open **Scene > Waypoints**. Follow the gold arrows to check the route. Select a point and choose **Wait and resume** to add a timed stop. Set the delay and speed, then click **Add wait and resume events**. The stop happens on the first visit.
 
@@ -108,7 +110,7 @@ To try your saved mission in the OpenBHD client, choose **File > Playtest**. If 
 
 Keep the whole folder together. For example, **Patrol.bms** holds the mission, **Patrol.bms.base** identifies the original campaign map, **Patrol.wac** holds its script and **Patrol.land** stores terrain changes. A mission without a script or terrain edits may have fewer files.
 
-If you see objects without the terrain, open the original map through **File > Campaign** to locate the game, then reopen your copy. Check that the **.base** file is still beside it.
+If you only see markers, click **Select BHD folder** above the map. The editor looks for matching terrain and models in the installed game while keeping your own objects and waypoints. Unmatched custom terrain stays in marker view.
 
 ## Weapons overhaul {#weapons}
 
