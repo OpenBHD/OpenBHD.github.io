@@ -69,12 +69,14 @@ Start the editor from your desktop or run **OpenBHD-Editor** in the portable ver
 
 ### Work on the map
 
-Choose **Scene > Terrain brush** to shape the ground. For a second camera, open **Window > Split view**. Under **Tools > Objects**, choose **Tree** to group objects by model.
+Choose **Scene > Terrain brush** to shape the ground. Use **Window > Split view** to see the map beside the scene. Choose **Dual cameras** to explore two places at once. Under **Tools > Objects**, choose **Tree** to group objects by model.
 
 ![Terrain brush over the 3D map in the dark editor theme](manual/editor.webp "Select an object and press F to center the camera on it.")
 ![Classic light theme with two views and the object tree on the right](manual/editor-classic.webp "Use Window > Move tools to other side to put the object tree on the right.")
 
 - Drag with the right mouse button to orbit, drag with the middle button to pan and scroll to zoom.
+- In **Window > Customize layout**, choose a preset number and press **Store**, then **Apply**. Use **Load** to restore it later.
+- Press **Ctrl+1** to save a camera position. Press **1** to return to it. Keys **2** and **3** work the same way.
 - Use **Move**, **Rotate** and **Height** to position an object. Press **Ctrl+D** to duplicate it or **Ctrl+Z** to undo a change.
 - Press **Ctrl+E** to edit the **.wac** script next to your saved mission. Press **Ctrl+S** to save the script and **Esc** to return to the map.
 
