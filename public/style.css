@@ -13,6 +13,9 @@ nav{gap:clamp(14px,1.65vw,26px);height:75px;font-size:15px;font-weight:bold}
 nav a{text-decoration:none}
 nav [aria-current]{color:var(--gold)}
 .brand{margin-right:auto;font:800 28px Barlow,sans-serif;gap:10px;text-transform:uppercase;white-space:nowrap}
+body:has(.intro) .brand{min-width:44px}
+body:has(.intro) .brand img{width:clamp(29px,3vw,38px);height:auto}
+body:has(.intro) .brand span{display:none}
 .hero{background:linear-gradient(105deg,#171a16b0,transparent),url(contours.svg) center/cover,#262a23;border-block:1px solid #ffffff21}
 .spread,.field,.docs{display:grid;align-items:center;grid-template-columns:34fr 60fr;gap:5%;padding:clamp(44px,5vw,88px) 0}
 small,.guides span{font:700 13px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.12em}

@@ -48,7 +48,7 @@ for code in codes:
 for page in ('index.html', 'docs.html', 'privacy.html', 'roadmap.html'):
     html = (root / page).read_text(encoding='utf-8')
     mark = 'icons/book-open.svg' if page == 'docs.html' else 'mark.svg'
-    assert f'<a class="brand" href="./"><img src="{mark}"' in html, page
+    assert f'<a class="brand" href="./" aria-label="OpenBHD home"><img src="{mark}"' in html, page
     assert 'mailto:openbhd@fastmail.com' in html, page
 
 # The same build publishes player pages and machine-readable guides.
