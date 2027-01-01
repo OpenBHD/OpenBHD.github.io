@@ -5,8 +5,8 @@ The project site and field manual live at [openbhd.github.io](https://openbhd.gi
 ## Features
 
 - [Home](https://openbhd.github.io/#features) shows campaign screenshots and links to full-size editor captures.
-- The [field manual](https://openbhd.github.io/docs.html) covers builds, controls, the editor, LAN games and contributor checks.
-- The [roadmap](https://openbhd.github.io/roadmap.html) lists the next test for each mission. The same build generates the progress badge for the engine README.
+- The [field manual](https://openbhd.github.io/docs.html) covers downloads, controls, the editor, LAN games and mods.
+- The [roadmap](https://openbhd.github.io/roadmap.html) shows how many events load in each mission. The same build generates the progress badge for the engine README.
 
 ## Local checks
 
@@ -38,11 +38,11 @@ Agents can run the same offline checks using the local checklist above. Edit sou
 
 ## Credits
 
-The gameplay screenshots were captured with the [OpenBHD client](https://github.com/OpenBHD/OpenBHD) in enhanced mode. The MIT license covers site code. The original game artwork belongs to its respective owners. Barlow Condensed is distributed under the [SIL Open Font License](public/OFL.txt).
+The weapons screenshots come from [OpenBHD Weapons](https://github.com/OpenBHD/OpenBHD-Weapons). The campaign screenshots were captured with the [OpenBHD client](https://github.com/OpenBHD/OpenBHD) in enhanced mode. The MIT license covers site code. The original game artwork belongs to its respective owners. Barlow Condensed is distributed under the [SIL Open Font License](public/OFL.txt).
 
 ## Edit the manual and privacy policy
 
-Edit [the manual](docs/manual.md) or [privacy policy](docs/privacy.md), then run `python3 -B build_docs.py`. Keep both generated HTML files out of Git. Check policy changes against the current software, including local storage and network requests. The build takes navigation and footer markup from `public/index.html`.
+Edit [the manual](docs/manual.md) or [privacy policy](docs/privacy.md), then run `python3 -B build_docs.py`. Keep both generated HTML files out of Git. Check policy changes against the current software, including local storage and network requests. The build takes navigation and footer markup from `docs/home.html`.
 
 The Python builder supports a small Markdown subset. Write each paragraph on one line. Use `## Heading {#stable-anchor}` for contents entries and `### Heading` for subsections. It accepts bold text, inline code, fenced code, bullets, HTTPS links, local page anchors and the project contact email. HTML is escaped.
 
@@ -68,3 +68,5 @@ The original gold Delta mark is in `public/mark.svg`. The manual uses the open b
 ```sh
 magick public/TS11.webp -resize 960x540 -quality 82 public/compact/TS11.webp
 ```
+
+The roadmap build also renders the home page, sitemap, robots.txt and both llms.txt files. Edit the home page in `docs/home.html`. The hero and roadmap share one score.

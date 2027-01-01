@@ -122,12 +122,10 @@ footer span{color:#d3d4c9}
 }
 
 .notice{background:#383321;color:#f8f1d8;font-size:14px;border-top:1px solid #6d5a32}
-.notice .wrap,.status{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px}
+.notice .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px}
 .notice .wrap{padding-block:10px}
 .notice strong{font:700 13px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--gold)}
 .notice a{font-weight:bold}
-.status{gap:12px 18px}
-.status img{display:block}
 @media(max-width:580px){.notice{font-size:13px;line-height:1.45}.notice .wrap{gap:3px}}
 
 #features{background:#23271f;border-bottom:1px solid #ffffff21}
@@ -160,3 +158,31 @@ footer span{color:#d3d4c9}
   .views{font-size:13px;line-height:1.35}
   nav .feature-link{display:none}
 }
+
+.road-progress{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px;margin-top:30px;text-decoration:none;font:800 22px/1 Barlow,sans-serif;text-transform:uppercase}
+.road-progress strong{font:700 20px var(--mono);color:var(--gold)}
+.road-progress progress{grid-column:1/-1;appearance:none;width:100%;height:15px;border:0;background:#4d5144;color:var(--gold)}
+.road-progress progress::-webkit-progress-bar{background:#4d5144}
+.road-progress progress::-webkit-progress-value{background:var(--gold)}
+.road-progress progress::-moz-progress-bar{background:var(--gold)}
+.road-progress:hover progress{outline:1px solid var(--gold);outline-offset:3px}
+#mods .wrap{max-width:1360px;padding-block:clamp(36px,5vw,78px)}
+.mod-intro{display:flex;align-items:center;justify-content:space-between;gap:18px 6%;margin:26px 0}
+.mod-intro h3{font:800 30px/1.1 Barlow,sans-serif;text-transform:uppercase;margin:6px 0}
+.mod-intro p{max-width:64ch;color:#e1e1d6;margin:0}
+.mod-intro .actions{margin:0;flex:none}
+.mod-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2%;font-weight:bold}
+.mod-shots img{display:block;width:100%;height:auto;margin-bottom:10px;cursor:zoom-in}
+.mod-shots a:hover img{outline:2px solid var(--gold)}
+@media(max-width:960px){
+  .road-progress{max-width:500px}
+  #mods .wrap{max-width:740px}
+  .mod-intro{align-items:start;flex-direction:column}
+}
+@media(max-width:580px){
+  .mod-shots{grid-template-columns:1fr;gap:24px}
+  .road-progress{margin-top:22px;font-size:20px}
+  .road-progress strong{font-size:17px}
+  .road-progress progress{height:12px}
+}
+@media(max-width:370px){nav .github{display:none}}

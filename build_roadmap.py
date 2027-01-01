@@ -1,5 +1,6 @@
 """Render the measured tables from the engine's Markdown roadmap."""
 import argparse
+from discovery import publish
 from progress import fetch, parse, badge
 from pathlib import Path
 import re
@@ -13,8 +14,25 @@ source, commit = (args.local.read_text(encoding='utf8'), None) if args.local els
 checks, missions = parse(source)
 score = sum(c[2] for c in checks) / len(checks)
 print(f"Roadmap {commit or 'local'}  {len(checks)} checks  {len(missions)} maps  {score:.1f}%")
-home = (public / 'index.html').read_text(encoding='utf8')
+home = (root / 'docs/home.html').read_text(encoding='utf8')
+home = home.replace('PROGRESS_VALUE', f'{score:.1f}')
+(public / 'index.html').write_text(home, encoding='utf8')
+labels = {
+    'Maps loaded': 'Maps that open',
+    'Editor BMS and WAC round trips': 'Maps the editor can open and save',
+    'Native LAN opening tests, 90 ticks with two, three and four players': 'Co-op mission starts with 2, 3 and 4 players',
+    'Native co-op automated completions by roster size': 'Co-op finishes in automated tests',
+    'Campaign Co-op start markers read': 'Co-op starting positions found',
+    'Opening checkpoints exchanged between Linux x64 and Windows x64 under Wine': 'Opening saves shared between Linux and Windows under Wine',
+    'BMS rules accepted': 'Mission events that load',
+    'WAC blocks enabled': 'Mission scripts that load',
+    'Campaign missions completed by the automated player': 'Solo missions finished in automated tests',
+    'Full campaign missions verified against retail from start to finish': 'Missions matched to the original from start to finish',
+}
+checks = [(labels.get(name, name), count, pct) for name, count, pct in checks]
+publish(public, score, checks, missions)
 header = home.split('<main')[0].replace('src="gallery.js"', 'src="roadmap.js"')
+header = header.replace('href="https://openbhd.github.io/"', 'href="https://openbhd.github.io/roadmap.html"')
 header = header.replace('class="road"', 'class="road" aria-current="page"')
 header = re.sub('<title>.*?</title>', '<title>OpenBHD | Roadmap</title>', header)
 header = header.replace('</head>', '<link rel="stylesheet" href="roadmap.css"></head>')
@@ -24,9 +42,9 @@ parts = [header, f"""
 <main id="content">
 <section class="hero"><div class="wrap overview">
 <div><small>Engine development</small><h1>Roadmap</h1>
-<p>We compare the 64-bit client against the original 32-bit game. Each mission lists the next test and any rules the engine skips.</p></div>
+<p>We compare the 64-bit client against the original 32-bit game. See which maps open, how far co-op testing has gone and where objectives can still get stuck.</p></div>
 <div class="summary"><small>Roadmap progress</small><strong>{score:.1f}%</strong>
-<p>Average of {len(checks)} checks, weighted equally. This measures test coverage and milestones. It cannot predict the remaining work.</p></div>
+<p>This is the average of {len(checks)} checks below. A map can load even when you can’t finish the mission.</p></div>
 </div></section>
 <section class="paper"><div class="wrap report">
 <h2>Test coverage</h2><div class="metrics">"""]
@@ -35,8 +53,8 @@ for name, count, pct in checks:
                  f'<progress value="{pct}" max="100" aria-label="{name}">{pct}%</progress></div>')
 parts.append(f"""</div>
 <h2 id="campaigns">Mission checks</h2>
-<p>Choose a mission to see what needs testing next. BMS measures the event rules the engine can read. WAC counts the script blocks it skips. A mission can still stall with every rule loaded.</p>
-<p>Testing a mission? Start with its next check and <a href="docs.html#contribute">report the first difference</a> you see.</p>
+<p>Choose a mission to see how many events load. These include objectives, orders and reinforcements. Even at 100%, the timing or outcome can differ from the original.</p>
+<p>If you get stuck, <a href="docs.html#contribute">report the first difference</a> you see.</p>
 <div id="filters" hidden>
 <label>Campaign<select id="campaign"><option value="">All maps</option>
 <option value="BH">Black Hawk Down</option><option value="TS">Team Sabre</option></select></label>
@@ -45,11 +63,11 @@ parts.append(f"""</div>
 <div class="missions">""")
 for code, title, percent, skipped, disabled, note in missions:
     parts.append(f"""<details id="{code}">
-<summary><b>{code}</b><strong>{title}</strong><span>{percent} BMS</span></summary>
-<p>{note}</p><p>BMS rules skipped: {skipped} &nbsp; WAC blocks disabled: {disabled}</p>
+<summary><b>{code}</b><strong>{title}</strong><span>{percent} events loaded</span></summary>
+<p>Events skipped: {skipped}. Script blocks skipped: {disabled}.</p>
 </details>""")
 parts.append(f"""</div>
-<p><a href="https://github.com/OpenBHD/OpenBHD/blob/{commit or 'master'}/TODO.md">Engineering checklist at {commit[:8] if commit else 'master'}</a></p>
+<p><a href="https://github.com/OpenBHD/OpenBHD/blob/{commit or 'master'}/TODO.md">Full checklist on GitHub</a></p>
 </div></section></main>""")
 (public / 'roadmap.html').write_text('\n'.join(parts + [footer]), encoding='utf8')
 (public / 'progress.svg').write_text(badge(score), encoding='utf8')

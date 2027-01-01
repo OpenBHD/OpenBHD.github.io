@@ -8,6 +8,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1] / 'public'
 TYPES = {
+    '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml',
     '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
     '.js': 'text/javascript; charset=utf-8', '.webp': 'image/webp',
     '.svg': 'image/svg+xml', '.woff2': 'font/woff2',
@@ -58,6 +59,7 @@ def main():
     links.paths.update(('/', '/docs.html', '/privacy.html', '/roadmap.html', '/404.html'))
     for path in sorted(links.paths):
         links.feed(pages[path][1].decode())
+    links.paths.update(('/robots.txt', '/sitemap.xml', '/llms.txt', '/llms-full.txt'))
     with HTTPServer(('127.0.0.1', 0), Pages) as server:
         server.pages = pages
         thread = Thread(target=server.serve_forever, args=(0.05,))

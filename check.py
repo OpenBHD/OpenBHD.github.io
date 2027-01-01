@@ -50,3 +50,28 @@ for page in ('index.html', 'docs.html', 'privacy.html', 'roadmap.html'):
     mark = 'icons/book-open.svg' if page == 'docs.html' else 'mark.svg'
     assert f'<a class="brand" href="./"><img src="{mark}"' in html, page
     assert 'mailto:openbhd@fastmail.com' in html, page
+
+# The same build publishes player pages and machine-readable guides.
+from xml.etree import ElementTree
+
+base = 'https://openbhd.github.io/'
+pages = {'', 'docs.html', 'roadmap.html', 'privacy.html'}
+urls = ElementTree.parse(root / 'sitemap.xml').findall('.//{*}loc')
+assert sorted(node.text for node in urls) == sorted(base + name for name in pages)
+assert 'Sitemap: ' + base + 'sitemap.xml' in (root / 'robots.txt').read_text()
+for name in pages:
+    html = (root / (name or 'index.html')).read_text(encoding='utf8')
+    assert f'<link rel="canonical" href="{base}{name}">' in html
+    assert 'OpenBHD-Forums' not in html
+home = (root / 'index.html').read_text(encoding='utf8')
+assert home.index('id="features"') < home.index('id="mods"') < home.index('Before you play')
+score = re.search(r'<progress value="([0-9]+\.[0-9])" max="100"', home)[1]
+assert f'<strong>{score}%</strong>' in (root / 'roadmap.html').read_text(encoding='utf8')
+summary = (root / 'llms.txt').read_text(encoding='utf8')
+full = (root / 'llms-full.txt').read_text(encoding='utf8')
+assert full.startswith(summary) and base + 'llms-full.txt' in summary
+assert all(title in full for title in ('# Field manual', '# Privacy policy', '# Roadmap', score + '%'))
+assert len(re.findall(r'^- (?:BH|TS)\d{2} ', full, re.M)) == 28
+for path, fragment in re.findall(r'\]\(https://openbhd\.github\.io/([^# )]*)(?:#([^ )]+))?', full):
+    assert (root / (path or 'index.html')).is_file(), path
+    assert not fragment or fragment in ids[path or 'index.html'], fragment

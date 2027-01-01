@@ -86,11 +86,12 @@ def render(source):
 def build(name, output, title, description):
     source = (ROOT / "docs" / name).read_text(encoding="utf-8")
     contents, body = render(source)
-    home = (PUBLIC / "index.html").read_text(encoding="utf-8")
+    home = (ROOT / "docs" / "home.html").read_text(encoding="utf-8")
     header = home[:home.index("</header>") + len("</header>")]
     header = re.sub(r"<title>.*?</title>", f"<title>OpenBHD | {title}</title>", header)
     header = re.sub(r'<script[^>]*src="gallery\.js"[^>]*></script>', "", header)
     header = re.sub(r'<meta name="description".*?>', f'<meta name="description" content="{description}">', header)
+    header = header.replace('href="https://openbhd.github.io/"', f'href="https://openbhd.github.io/{output}"')
     if output == 'docs.html':
         header = header.replace('mark.svg', 'icons/book-open.svg')
         header = header.replace('href="docs.html"', 'aria-current="page" href="docs.html"')
@@ -110,7 +111,7 @@ def build(name, output, title, description):
 
 
 if __name__ == "__main__":
-    build("manual.md", "docs.html", "Documentation",
-          "Build OpenBHD on Windows or Linux, start a LAN game and use the mission editor.")
+    build("manual.md", "docs.html", "Field manual",
+          "Play OpenBHD on Windows or Linux, start a LAN game and use the mission editor.")
     build("privacy.md", "privacy.html", "Privacy policy",
           "What OpenBHD stores locally, what multiplayer hosts receive and how to control optional crash reports.")
