@@ -56,7 +56,7 @@ def main():
             pages['/' + file.relative_to(ROOT).as_posix()] = (TYPES[file.suffix], file.read_bytes())
     pages['/'] = pages['/index.html']
     links = Links()
-    links.paths.update(('/', '/docs.html', '/privacy.html', '/roadmap.html', '/404.html'))
+    links.paths.update(('/', '/editor.html', '/docs.html', '/privacy.html', '/roadmap.html', '/404.html'))
     for path in sorted(links.paths):
         links.feed(pages[path][1].decode())
     links.paths.update(('/robots.txt', '/sitemap.xml', '/llms.txt', '/llms-full.txt'))

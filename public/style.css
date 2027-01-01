@@ -145,8 +145,8 @@ footer span{color:#d3d4c9}
 .capabilities>div>a{margin-top:auto}
 .capabilities img{aspect-ratio:16/9;object-fit:contain;background:#171a16}
 #features .capabilities p{font-size:16px;line-height:1.45;margin:9px 0 14px}
-#features img{display:block;width:100%;height:auto;cursor:zoom-in}
-#features a:hover img{outline:2px solid var(--gold)}
+#features img:not(.editor-link img){display:block;width:100%;height:auto;cursor:zoom-in}
+#features a:hover img:not(.editor-link img){outline:2px solid var(--gold)}
 @media(min-width:961px) and (max-width:1160px){
   #features .capabilities h3{font-size:22px}
 }
@@ -201,9 +201,16 @@ footer span{color:#d3d4c9}
 .viewer-image img{display:block;width:min(1440px,96vw);height:auto;max-height:calc(96dvh - 84px);object-fit:contain}
 .viewer>div{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:15px}
 .viewer span{margin-right:auto;line-height:1.35}
-.viewer-full{flex:none;margin-inline:8px}
+.viewer-full{display:grid;place-items:center;flex:none;width:42px;height:40px;border:1px solid #55584c}
+.viewer-full img,.editor-link img{filter:invert(1)}
+.viewer-full:hover{background:var(--gold)}
+.viewer-full:hover img{filter:none}
 .viewer button{flex:none}
-.viewer button:last-child{width:auto;padding-inline:14px;font:inherit}
+.actions .button,.editor-link{display:inline-flex;align-items:center;gap:9px}
+.editor-link{font-weight:bold;color:var(--gold);white-space:nowrap}
+.workshop .editor-link img{width:16px;height:16px;margin:0}
+@media(max-width:540px){nav .brand span{display:none}}
+@media(max-width:360px){nav .brand,body:has(.intro) nav .brand{min-width:22px}nav .brand img,body:has(.intro) nav .brand img{width:22px}}
 @media(max-width:760px){
   .viewer>div{flex-wrap:wrap;justify-content:end;font-size:14px}
   .viewer span{width:100%}

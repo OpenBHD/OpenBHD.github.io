@@ -20,7 +20,7 @@ def inline(text):
         elif bold:
             parts.append(f"<strong>{escape(bold)}</strong>")
         else:
-            if not re.fullmatch(r"https://[^\s]+|(?:(?:roadmap|docs|privacy)\.html)?#[a-z0-9-]+|mailto:openbhd@fastmail\.com", url):
+            if not re.fullmatch(r"https://[^\s]+|(?:(?:roadmap|editor|docs|privacy)\.html)?#[a-z0-9-]+|mailto:openbhd@fastmail\.com", url):
                 raise ValueError(f"Invalid manual link {url!r}")
             parts.append(f'<a href="{escape(url)}">{escape(label)}</a>')
         end = match.end()
@@ -89,9 +89,7 @@ def render(source):
     return contents, "\n".join(paired)
 
 
-def build(name, output, title, description):
-    source = (ROOT / "docs" / name).read_text(encoding="utf-8")
-    contents, body = render(source)
+def frame(output, title, description):
     home = (ROOT / "docs" / "home.html").read_text(encoding="utf-8")
     header = home[:home.index("</header>") + len("</header>")]
     header = re.sub(r"<title>.*?</title>", f"<title>OpenBHD | {title}</title>", header)
@@ -101,8 +99,31 @@ def build(name, output, title, description):
     if output == 'docs.html':
         header = header.replace('mark.svg', 'icons/book-open.svg')
         header = header.replace('href="docs.html"', 'aria-current="page" href="docs.html"')
+    footer = home[home.index("<footer" if output == "privacy.html" else '<dialog class="viewer"'):]
+    return header, footer
+
+
+def build_editor():
+    version = "0.1.0"
+    header, footer = frame("editor.html", "Mission editor",
+        "Download OpenBHD Editor for Windows or Linux. Create missions, edit terrain and test patrol routes for Black Hawk Down and Team Sabre.")
+    header = header.replace('href="editor.html"', 'aria-current="page" href="editor.html"')
+    header = header.replace("BH13.webp", "manual/editor.webp")
+    header = header.replace("</head>", '<link rel="stylesheet" href="editor.css"></head>')
+    header = header[:header.index('<div class="notice">')] + (
+        '<div class="notice"><div class="wrap"><strong>In development</strong>'
+        '<span>Use copies of your missions. The editor requires your own game files.</span></div></div></header>')
+    body = (ROOT / "docs/editor.html").read_text(encoding="utf8")
+    body = body.replace("VERSION", version)
+    body = body.replace("RELEASE", f"https://github.com/OpenBHD/OpenBHD-Editor/releases/download/v{version}")
+    (PUBLIC / "editor.html").write_text(header + body + footer, encoding="utf8")
+
+
+def build(name, output, title, description):
+    source = (ROOT / "docs" / name).read_text(encoding="utf-8")
+    contents, body = render(source)
+    header, footer = frame(output, title, description)
     header = header.replace("</head>", '<link rel="stylesheet" href="manual.css"></head>')
-    footer = home[home.index('<dialog class="viewer"' if output == "docs.html" else "<footer"):]
     page = f"""{header}
 <main class="paper" id="content"><div class="wrap docs">
 <aside aria-label="Contents"><small>Contents</small>
@@ -117,6 +138,7 @@ def build(name, output, title, description):
 
 
 if __name__ == "__main__":
+    build_editor()
     build("manual.md", "docs.html", "Field manual",
           "Play OpenBHD on Windows or Linux, start a LAN game and use the mission editor.")
     build("privacy.md", "privacy.html", "Privacy policy",

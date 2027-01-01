@@ -67,7 +67,7 @@ for page in ('index.html', 'docs.html', 'privacy.html', 'roadmap.html'):
 from xml.etree import ElementTree
 
 base = 'https://openbhd.github.io/'
-pages = {'', 'docs.html', 'roadmap.html', 'privacy.html'}
+pages = {'', 'docs.html', 'editor.html', 'roadmap.html', 'privacy.html'}
 urls = ElementTree.parse(root / 'sitemap.xml').findall('.//{*}loc')
 assert sorted(node.text for node in urls) == sorted(base + name for name in pages)
 assert 'Sitemap: ' + base + 'sitemap.xml' in (root / 'robots.txt').read_text()
@@ -75,6 +75,16 @@ for name in pages:
     html = (root / (name or 'index.html')).read_text(encoding='utf8')
     assert f'<link rel="canonical" href="{base}{name}">' in html
     assert 'OpenBHD-Forums' not in html
+    assert 'href="editor.html"' in html
+editor = (root / 'editor.html').read_text(encoding='utf8')
+assets = re.findall(r'href="https://github.com/OpenBHD/OpenBHD-Editor/releases/download/v([0-9.]+)/([^"]+)"', editor)
+assert len({version for version, _ in assets}) == 1
+assert sorted(name for _, name in assets) == sorted([
+    'OpenBHD-Editor-Setup-x64.exe', 'OpenBHD-Editor-Windows-x64.zip',
+    'OpenBHD-Editor-x86_64.AppImage', 'org.openbhd.Editor.flatpak',
+    'OpenBHD-Editor-Linux-x64.zip', 'SHA256SUMS'])
+assert editor.count('data-preview') == 10
+assert 'aria-current="page" href="editor.html"' in editor
 home = (root / 'index.html').read_text(encoding='utf8')
 assert home.index('id="features"') < home.index('id="mods"') < home.index('Before you play')
 score = re.search(r'<progress value="([0-9]+\.[0-9])" max="100"', home)[1]

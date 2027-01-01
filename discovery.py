@@ -4,7 +4,7 @@ import re
 from xml.etree import ElementTree as ET
 
 ORIGIN = 'https://openbhd.github.io/'
-PAGES = ('', 'docs.html', 'roadmap.html', 'privacy.html')
+PAGES = ('', 'editor.html', 'docs.html', 'roadmap.html', 'privacy.html')
 
 
 def markdown(path):
@@ -30,6 +30,7 @@ def publish(public: Path, score, metrics, missions):
 ## Player guides
 
 - [Home]({ORIGIN}): Features, platforms and screenshots.
+- [Mission editor]({ORIGIN}editor.html): Windows and Linux downloads, setup and screenshots.
 - [Field manual]({ORIGIN}docs.html): Downloads, controls, LAN games and the editor.
 - [Roadmap]({ORIGIN}roadmap.html): Test coverage and campaign progress. The score is not a completion estimate.
 - [Mods]({ORIGIN}#mods): OpenBHD Weapons is for the original Team Sabre game.

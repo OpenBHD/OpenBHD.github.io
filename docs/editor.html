@@ -1,0 +1,88 @@
+<main id="content">
+<section class="hero" id="downloads"><div class="wrap editor-intro">
+<div>
+<small>OpenBHD Editor · VERSION</small>
+<h1>Mission editor</h1>
+<p>Build a mission on your favourite Black Hawk Down or Team Sabre map. Sculpt the terrain, place a patrol and jump in to try it.</p>
+<div class="packages">
+<div>
+<a class="button" href="RELEASE/OpenBHD-Editor-Setup-x64.exe"><img width="23" height="23" src="icons/windows.svg" alt=""><span>Windows x64<small>Installer</small></span><img width="17" height="17" src="icons/download.svg" alt=""></a>
+<a aria-label="Windows portable ZIP" href="RELEASE/OpenBHD-Editor-Windows-x64.zip"><img src="icons/file-zipper.svg" width="15" height="17" alt="">Portable ZIP</a>
+</div>
+<div>
+<a class="button" href="RELEASE/OpenBHD-Editor-x86_64.AppImage"><img width="24" height="24" src="icons/linux.svg" alt=""><span>Linux x64<small>AppImage</small></span><img width="17" height="17" src="icons/download.svg" alt=""></a>
+<a href="RELEASE/org.openbhd.Editor.flatpak"><img src="icons/box.svg" width="16" height="16" alt="">Flatpak</a>
+<a aria-label="Linux portable ZIP" href="RELEASE/OpenBHD-Editor-Linux-x64.zip"><img src="icons/file-zipper.svg" width="15" height="17" alt="">Portable ZIP</a>
+</div>
+</div>
+<div class="more-links"><a href="#setup">Install guide</a><a href="https://github.com/OpenBHD/OpenBHD-Editor/releases/tag/vVERSION">Release notes</a><a href="RELEASE/SHA256SUMS">Checksums</a></div>
+</div>
+<figure><a href="manual/editor.webp" data-preview><picture><source media="(max-width: 760px)" srcset="compact/editor.webp"><img src="manual/editor.webp" width="1440" height="900" alt="Shaping the hillside with the terrain brush" fetchpriority="high"></picture></a>
+<figcaption><strong>Terrain brush</strong><a href="#screens">See all screenshots</a></figcaption></figure>
+</div></section>
+<section class="wrap scenes" id="screens">
+<h2>Inside the editor</h2>
+<div class="examples">
+<div>
+<a href="manual/editor-classic.webp" data-preview><img loading="lazy" src="compact/editor-classic.webp" width="680" height="425" alt="Classic theme with the map beside the camera"></a>
+<h3>Split view</h3>
+<p>Keep a second angle open while you move buildings or check a line of sight.</p>
+</div>
+<div>
+<a href="manual/waypoints.webp" data-preview><img loading="lazy" src="compact/waypoints.webp" width="680" height="425" alt="Numbered vehicle route with a timed stop"></a>
+<h3>Waypoint orders</h3>
+<p>Draw a route, set the speed and tell a convoy where to wait.</p>
+</div>
+<div>
+<a href="manual/heatmaps.webp" data-preview><img loading="lazy" src="compact/heatmaps.webp" width="680" height="425" alt="Object density over a campaign map"></a>
+<h3>Map heatmaps</h3>
+<p>Find steep ground and see where buildings and vehicles cluster.</p>
+</div>
+<div>
+<a href="manual/navigation.webp" data-preview><img loading="lazy" src="compact/navigation.webp" width="680" height="425" alt="Linked navigation points around buildings"></a>
+<h3>Patrol paths</h3>
+<p>Connect paths through a village and check for one-way links.</p>
+</div>
+<div>
+<a href="manual/weather.webp" data-preview><img loading="lazy" src="compact/weather.webp" width="680" height="425" alt="Weather and sky settings over the valley"></a>
+<h3>Sky and lighting</h3>
+<p>Change the time of day and visibility, then check the view from the player start.</p>
+</div>
+<div>
+<a href="manual/water-tower.webp" data-preview><img loading="lazy" src="compact/water-tower.webp" width="680" height="425" alt="Water tower with cross braces and a ladder"></a>
+<h3>Model editor</h3>
+<p>Build a prop from parts, adjust its finish and export a static GLB for OpenBHD.</p>
+</div>
+<div>
+<a href="manual/editor-playtest.webp" data-preview><img loading="lazy" src="compact/editor-playtest.webp" width="680" height="425" alt="First-person playtest in the editor"></a>
+<h3>Play in the viewport</h3>
+<p>Press F7 for a solo test or Shift+F7 for fullscreen. Pause with P.</p>
+</div>
+<div>
+<a href="manual/debugger.webp" data-preview><img loading="lazy" src="compact/debugger.webp" width="680" height="425" alt="Mission events and actor watches beside the game view"></a>
+<h3>Mission debugger</h3>
+<p>Pause when an event fires and follow the objectives and actors involved.</p>
+</div>
+<div>
+<a href="manual/profiler.webp" data-preview><img loading="lazy" src="compact/profiler.webp" width="680" height="425" alt="Frame timing graph below the mission preview"></a>
+<h3>Performance</h3>
+<p>Check the slowest frame and compare the timing with a previous run.</p>
+</div>
+</div>
+</section>
+<section class="paper" id="setup"><div class="wrap field">
+<div><h2>Install the editor</h2>
+<p>Start with a copy of <strong>Black Hawk Down</strong>. Expansion maps also need <strong>Team Sabre</strong>. The editor download includes no game files.</p>
+<p><strong>Windows</strong> · Run the installer and open the editor from the Start menu.</p>
+<p><strong>Linux</strong> · Make the AppImage executable and launch it. Flatpak users need Freedesktop Platform 26.08. Both X11 and Wayland are supported.</p>
+<p><strong>Portable ZIP</strong> · Extract the whole folder and open the editor inside <strong>dist</strong>.</p>
+<p>Choose <strong>File &gt; Campaign</strong>, find the folder containing <strong>dfbhd.exe</strong> and pick a mission. Save a copy outside the game folder with <strong>Ctrl+Shift+S</strong>.</p>
+</div>
+<div class="guides"><small>Editor guides</small>
+<a href="docs.html#editor"><span>01</span>Make your first mission</a>
+<a href="https://github.com/OpenBHD/OpenBHD-Editor/blob/vVERSION/docs/desktop.md"><span>02</span>Desktop setup</a>
+<a href="https://github.com/OpenBHD/OpenBHD-Editor/blob/vVERSION/docs/model.md"><span>03</span>Build a model</a>
+<a href="https://github.com/OpenBHD/OpenBHD-Editor"><span>04</span>Source code</a>
+</div>
+</div></section>
+</main>

@@ -2,7 +2,7 @@
 (() => {
   const viewer = document.querySelector('dialog.viewer');
   if (!viewer?.showModal) return;
-  const links = [...document.querySelectorAll('.workshop a[href$=".webp"], .screenshots figure a')];
+  const links = [...document.querySelectorAll('.workshop a[href$=".webp"], .screenshots figure a, [data-preview]')];
   const [image, full] = viewer.querySelectorAll('a');
   const [previous, next, close] = viewer.querySelectorAll('button');
   const caption = viewer.querySelector('span');

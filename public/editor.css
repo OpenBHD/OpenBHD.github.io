@@ -1,0 +1,39 @@
+.editor-intro{display:grid;align-items:center;grid-template-columns:minmax(390px,4fr) 6fr;gap:5%;padding-block:clamp(42px,5.3vw,88px)}
+.editor-intro h1{font-size:clamp(52px,5.55vw,94px);margin:12px 0 18px}
+.editor-intro p,.examples p{color:#e1e1d6;margin:0;max-width:46ch}
+.editor-intro p{font-size:clamp(17px,1.3vw,21px)}
+.packages{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.packages a,.more-links{display:flex;align-items:center;gap:8px;font-weight:bold;font-size:15px}
+.packages .button{font-weight:800;font-size:clamp(19px,1.5vw,24px);padding:16px 14px;margin-bottom:5px}
+.packages .button small{display:block;color:inherit;font:600 13px/1.2 Arial,sans-serif;text-transform:none;letter-spacing:normal;margin-top:4px}
+.packages .button img:last-child{margin-left:auto}
+.packages a:not(.button){min-height:38px;width:fit-content}
+.packages a:not(.button) img{filter:invert(1)}
+.more-links{gap:10px 22px;flex-wrap:wrap;padding-top:15px;margin-top:14px;border-top:1px solid #fff3;color:var(--gold)}
+[data-preview]{display:block;position:relative;cursor:zoom-in}
+[data-preview]:hover{outline:2px solid var(--gold)}
+[data-preview] img{display:block;width:100%;height:auto}
+[data-preview]::after{content:"";position:absolute;right:7px;bottom:7px;width:34px;height:34px;background:var(--gold) url(icons/expand.svg) center/16px no-repeat}
+.scenes{padding-block:clamp(38px,5vw,76px)}
+.examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 2%;margin-top:30px}
+.examples h3{font:800 28px/1.1 Barlow,sans-serif;text-transform:uppercase;margin:18px 0 6px}
+.examples p{font-size:16px}
+#setup .field{grid-template-columns:1.3fr 1fr}
+@media(max-width:960px){
+  .editor-intro,#setup .field{grid-template-columns:1fr;gap:26px;max-width:740px}
+  .editor-intro h1{font-size:clamp(40px,12.5vw,88px)}
+  .editor-intro p{max-width:56ch}
+  .packages{max-width:510px}
+  .examples{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 4%}
+}
+@media(max-width:580px){
+  .editor-intro{padding-block:26px}
+  .packages{gap:9px;margin-top:20px}
+  .packages .button{font-size:17px;padding:14px 9px;gap:6px}
+  .packages .button img:first-child{width:19px;height:19px}
+  .packages a:not(.button){min-height:44px}
+  .more-links{font-size:clamp(12px,3.65vw,14px);justify-content:space-between;gap:8px}
+  .examples{grid-template-columns:1fr}
+  .scenes h2{font-size:39px}
+}
+@media(max-width:375px){.packages .button img:last-child{display:none}}
