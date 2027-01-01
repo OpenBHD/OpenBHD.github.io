@@ -103,6 +103,8 @@ Press **F7** to play in the editor viewport or **Shift+F7** to start in fullscre
 - Press **F6** to restart or **F11** to switch between fullscreen and the viewport.
 - Press **Esc** to release the mouse. If the mouse is already free, **Esc** stops the test and returns to editing.
 
+The development build adds sound and Vulkan playtests. Click **Clear view** to check the original mission fog. Use the sound button to mute the game. These controls are missing from the 0.2.0 download.
+
 To try your saved mission in the OpenBHD client, choose **File > Playtest**. If an objective stalls, open **Tools > Mission debugger** to step through the events.
 
 ![Patrol paths around buildings in Marka Breakdown](manual/navigation.webp "Turn on Node focus to follow one path through a busy area.")
