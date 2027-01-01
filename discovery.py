@@ -37,8 +37,8 @@ def publish(public: Path, score, metrics, missions):
 
 ## Source and tools
 
-- [Engine and editor](https://github.com/OpenBHD/OpenBHD)
-- [Editor tools](https://github.com/OpenBHD/OpenBHD/blob/master/editor/MCP.md)
+- [Game client](https://github.com/OpenBHD/OpenBHD)
+- [Desktop mission editor](https://github.com/OpenBHD/OpenBHD-Editor)
 - [Launcher](https://github.com/OpenBHD/OpenBHD-Launcher)
 - [Dedicated server](https://github.com/OpenBHD/OpenBHD-Server)
 - [Renderer](https://github.com/OpenBHD/OpenBHD-Renderer)

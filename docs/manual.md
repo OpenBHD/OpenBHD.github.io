@@ -6,8 +6,8 @@ You need **Delta Force: Black Hawk Down** installed on your PC. Install **Team S
 
 OpenBHD is still in development. Some missions can stall or play differently from the original. If you want to try it today, download a nightly build.
 
-- Sign in to GitHub and open the [game and editor downloads](https://github.com/OpenBHD/OpenBHD/actions/workflows/nightly.yml). Pick a successful run with a green check.
-- Scroll to **Artifacts** and download the ZIP. Extract it, then open the Windows or Linux ZIP inside. Rename the extracted **BHD-Editor** folder to **OpenBHD**.
+- Sign in to GitHub and open the [game downloads](https://github.com/OpenBHD/OpenBHD/actions/workflows/nightly.yml). Pick a successful run with a green check.
+- Scroll to **Artifacts** and download the ZIP. Extract it, then open the Windows or Linux ZIP inside. Extract the **OpenBHD** folder.
 - Download the [launcher](https://github.com/OpenBHD/OpenBHD-Launcher/actions/workflows/nightly.yml) the same way. Put **OpenBHD-Launcher** beside **OpenBHD**, outside your original game folder.
 
 Downloads expire after 14 days. If a run was skipped, try the previous successful one. Use the official links above and [check your download](https://github.com/OpenBHD/OpenBHD#docker-and-nightly-builds) before running it.
@@ -61,13 +61,17 @@ For a separate host, download the [dedicated server](https://github.com/OpenBHD/
 
 ## Mission editor {#editor}
 
-Open the editor from the launcher. Keep its window open while you work in your browser. Choose **File > Open** to edit an existing mission or **File > New** to start with just the terrain.
+Download the [mission editor](https://github.com/OpenBHD/OpenBHD-Editor/actions/workflows/build.yml) separately. Choose a successful build on **master** and download the package for your system under **Artifacts**. Extract both ZIP files and place **OpenBHD-Editor** beside **OpenBHD-Launcher**.
 
-Place a player start, then add buildings and patrols from the library. Double-click an item to preview it. Use **File > Save project** to keep your work separate from the original mission.
+Start the editor from the launcher or run **OpenBHD-Editor** in the editor’s **dist** folder. Choose **Open campaign** for an installed mission or **File > Open** for a loose **.bms** mission. Press **Ctrl+Shift+S** to save a separate copy before editing. A mission opened without its matching **.scene** file shows the objects without terrain.
 
-![Terrain brush by the river in the mission editor](manual/ground.webp "The yellow circle shows where the brush will land.")
+![An aerial view of Marka Breakdown in the desktop mission editor](manual/editor.webp "Select an object and press F to center the camera on it.")
 
-Select your starting point and press **F5** to play. After a change, start another playtest and press **F6** in the game to reload. Close the game before choosing another start.
+- Drag with the right mouse button to orbit, drag with the middle button to pan and scroll to zoom.
+- Use **Move**, **Rotate** and **Height** to position an object. Press **Ctrl+D** to duplicate it or **Ctrl+Z** to undo a change.
+- Press **Ctrl+E** to edit the **.wac** script next to your saved mission. Press **Ctrl+S** to save the script and **Esc** to return to the map.
+
+Keep the **.bms** mission and its matching **.wac** script together. When you save a mission under another name, copy and rename the script separately.
 
 ## Weapons overhaul {#weapons}
 

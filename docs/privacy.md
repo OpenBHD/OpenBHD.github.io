@@ -44,9 +44,7 @@ If you join a community server, ask its operator about logs, backups and removal
 
 ## Editor and mods {#editor}
 
-The mission editor runs a local service and opens it in your browser. Keep its session URL private. Projects, scripts, captures and exports can contain your own work or local details. Check the files before sharing a package.
-
-The editor’s optional AI connection is off by default. If you turn it on, an assistant can read missions, take screenshots and edit projects. Its app may send data to an AI provider. Review the client's permissions and provider settings before connecting.
+The desktop editor reads local game files and writes the missions and scripts you save. It stores your appearance preference in your operating system’s application data folder. Copying script text puts it on the system clipboard. Your operating system may keep or sync clipboard history. Check scripts and screenshots for personal information before sharing them.
 
 The Weapons installer creates a separate local game copy with its own profile and saves. Third-party mods, the original game and external hosting panels may have separate network and storage behaviour.
 

@@ -19,7 +19,7 @@ home = home.replace('PROGRESS_VALUE', f'{score:.1f}')
 (public / 'index.html').write_text(home, encoding='utf8')
 labels = {
     'Maps loaded': 'Maps that open',
-    'Editor BMS and WAC round trips': 'Maps the editor can open and save',
+    'Editor BMS and WAC round trips': 'Mission and script file checks in the original editor',
     'Native LAN opening tests, 90 ticks with two, three and four players': 'Co-op mission starts with 2, 3 and 4 players',
     'Native co-op automated completions by roster size': 'Co-op finishes in automated tests',
     'Campaign Co-op start markers read': 'Co-op starting positions found',
