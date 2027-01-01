@@ -1,0 +1,15 @@
+name: Feature request
+description: Suggest a change to the website or field manual.
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: How would you test the proposed behavior?
+    validations:
+      required: true
