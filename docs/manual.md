@@ -45,6 +45,8 @@ Open **Options** and choose **Sound** to adjust voices, effects and background s
 
 ## Play with friends {#server}
 
+[Join OpenBHD on Fluxer](https://fluxer.gg/dxcKbfnj) to find players or arrange a match.
+
 Use the same OpenBHD build, game files and mods on a trusted local network. The original game cannot join an OpenBHD match. Keep the game port off the public internet.
 
 ### Start a co-op mission
@@ -63,7 +65,7 @@ For a separate host, download the [dedicated server](https://github.com/OpenBHD/
 
 Download the [mission editor](https://github.com/OpenBHD/OpenBHD-Editor/actions/workflows/build.yml) separately. Choose a successful build on **master** and download the package for your system under **Artifacts**. Extract both ZIP files and place **OpenBHD-Editor** beside **OpenBHD-Launcher**.
 
-Start the editor from the launcher or run **OpenBHD-Editor** in the editor’s **dist** folder. Choose **Open campaign** for an installed mission or **File > Open** for a loose **.bms** mission. Press **Ctrl+Shift+S** to save a separate copy before editing. A mission opened without its matching **.scene** file shows the objects without terrain.
+Start the editor from the launcher or run **OpenBHD-Editor** in the editor’s **dist** folder. Choose **File > Campaign**, select the folder containing **dfbhd.exe** and pick a mission. Press **Ctrl+Shift+S** to save a copy in a new folder outside the game. Choose **File > Open** to return to your saved **.bms** mission.
 
 ![An aerial view of Marka Breakdown in the desktop mission editor](manual/editor.webp "Select an object and press F to center the camera on it.")
 
@@ -71,7 +73,9 @@ Start the editor from the launcher or run **OpenBHD-Editor** in the editor’s *
 - Use **Move**, **Rotate** and **Height** to position an object. Press **Ctrl+D** to duplicate it or **Ctrl+Z** to undo a change.
 - Press **Ctrl+E** to edit the **.wac** script next to your saved mission. Press **Ctrl+S** to save the script and **Esc** to return to the map.
 
-Keep the **.bms** mission and its matching **.wac** script together. When you save a mission under another name, copy and rename the script separately.
+Keep the whole folder together. For example, **Patrol.bms** holds the mission, **Patrol.bms.base** identifies the original campaign map, **Patrol.wac** holds its script and **Patrol.land** stores terrain changes. A mission without a script or terrain edits may have fewer files.
+
+If you see objects without the terrain, open the original map through **File > Campaign** to locate the game, then reopen your copy. Check that the **.base** file is still beside it.
 
 ## Weapons overhaul {#weapons}
 

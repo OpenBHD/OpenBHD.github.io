@@ -40,6 +40,8 @@ Agents can run the same offline checks using the local checklist above. Edit sou
 
 The weapons screenshots come from [OpenBHD Weapons](https://github.com/OpenBHD/OpenBHD-Weapons). The campaign screenshots were captured with the [OpenBHD client](https://github.com/OpenBHD/OpenBHD) in enhanced mode. The MIT license covers site code. The original game artwork belongs to its respective owners. Barlow Condensed is distributed under the [SIL Open Font License](public/OFL.txt).
 
+The white Fluxer symbol is an unmodified [official SVG](https://fluxer.com/press/download/fluxer-symbol-white.svg) from the [Fluxer press kit](https://fluxer.com/press). Fluxer Platform AB owns the mark and licenses [Fluxer artwork](https://fluxer.com/governance) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Edit the manual and privacy policy
 
 Edit [the manual](docs/manual.md) or [privacy policy](docs/privacy.md), then run `python3 -B build_docs.py`. Keep both generated HTML files out of Git. Check policy changes against the current software, including local storage and network requests. The build takes navigation and footer markup from `docs/home.html`.

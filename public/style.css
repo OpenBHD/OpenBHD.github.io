@@ -36,10 +36,11 @@ button{cursor:pointer;background:none;color:white;border:1px solid #55584c;paddi
 button:hover{background:var(--gold);color:var(--ink)}
 button img{width:15px;height:16px;vertical-align:middle}
 .github, .platforms, .platforms a{display:flex;align-items:center}
-.github{padding:6px}
+:is(.github,.fluxer){padding:6px}
 .github img,button img,.platforms img{filter:invert(1)}
 .github:hover img,button:hover img,.platforms a:hover img{filter:none}
-.github:hover{background:var(--gold)}
+.fluxer:hover img{filter:invert(1)}
+:is(.github,.fluxer):hover{background:var(--gold)}
 .platforms{margin-top:25px;gap:22px;font-size:14px;color:#d3d4c9}
 .platforms a{gap:9px;text-decoration:none}
 .platforms a:hover img,.brand img[src*="book-open"]{filter:brightness(0) saturate(100%) invert(82%) sepia(72%) saturate(1145%) hue-rotate(326deg)}
@@ -88,7 +89,7 @@ footer{font-size:14px}
 
 @media(max-width:700px){
 nav{font-size:13px;gap:10px}
-.github img{width:22px;height:22px}
+:is(.github,.fluxer) img{width:22px;height:22px}
 figcaption strong{display:block}
 #code{border:0}
 .platforms{font-size:13px;gap:16px}
@@ -96,7 +97,7 @@ figcaption strong{display:block}
 @media(max-width:420px){
 .brand img{width:20px;height:20px}
 nav{gap:clamp(6px,2.1vw,9px);font-size:12px}
-.github{padding:3px}
+:is(.github,.fluxer){padding:3px}
 button{width:36px;margin-left:0}
 }
 
@@ -120,7 +121,7 @@ footer span{color:#d3d4c9}
 @media(max-width:360px){
   .brand{font-size:18px}
   .actions{gap:16px}
-  .github{padding:1px}
+  :is(.github,.fluxer){padding:1px}
   .controls:not([hidden]){gap:4px}
 }
 
@@ -185,4 +186,4 @@ footer span{color:#d3d4c9}
   .road-progress strong{font-size:17px}
   .road-progress progress{height:12px}
 }
-@media(max-width:370px){nav .github{display:none}}
+@media(max-width:425px){nav .brand span{display:none}}

@@ -42,6 +42,10 @@ The server controller keeps up to 100 round summaries in `rounds.json`. They inc
 
 If you join a community server, ask its operator about logs, backups and removal. An independent host controls its own records. The OpenBHD team cannot remove them remotely.
 
+## Community chat {#chat}
+
+The Fluxer invite opens an external service. The site loads the chat icon locally. Visiting the invite or joining the community is covered by [Fluxer’s privacy policy](https://fluxer.com/privacy).
+
 ## Editor and mods {#editor}
 
 The desktop editor reads local game files and writes the missions and scripts you save. It stores your appearance preference in your operating system’s application data folder. Copying script text puts it on the system clipboard. Your operating system may keep or sync clipboard history. Check scripts and screenshots for personal information before sharing them.
