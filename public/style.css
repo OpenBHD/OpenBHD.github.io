@@ -11,6 +11,7 @@ a:hover{color:#ffcb71}
 nav,footer,.brand,figcaption,.actions{display:flex;align-items:center;gap:clamp(16px,3vw,48px)}
 nav{gap:clamp(14px,1.65vw,26px);height:75px;font-size:15px;font-weight:bold}
 nav a{text-decoration:none}
+nav .community{display:flex;align-items:center;gap:2px}
 nav [aria-current]{color:var(--gold)}
 .brand{margin-right:auto;font:800 28px Barlow,sans-serif;gap:10px;text-transform:uppercase;white-space:nowrap}
 body:has(.intro) .brand{min-width:44px}
