@@ -11,6 +11,8 @@ progress::-webkit-progress-bar{background:#d2cdbd}
 progress::-webkit-progress-value{background:#546244}
 progress::-moz-progress-bar{background:#546244}
 .report>p{max-width:76ch}
+.gameplay{margin:16px 0 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:16px 6%}
+.gameplay p{margin:0;border-top:1px solid #bbb8ab;padding-top:14px;overflow-wrap:anywhere}
 #filters:not([hidden]){display:flex;align-items:end;flex-wrap:wrap;gap:14px;margin:26px 0}
 #filters label{font-weight:bold;font-size:15px}
 #filters output{margin-left:auto;padding:12px 0}

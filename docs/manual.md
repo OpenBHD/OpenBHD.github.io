@@ -37,11 +37,13 @@ Choose **Single Player**. Use the left and right arrow keys to switch campaigns.
 - Press **Esc** to pause a solo mission. **F5** saves and **F9** loads your latest OpenBHD save. On Windows, **F8** shows your save slots.
 - **F6** restarts the mission.
 
+In solo play, killing a friendly can end the mission. If you die, the camera follows your character to the ground. At the results screen, press **R** to retry or **Enter** to return to mission selection.
+
 ## Graphics and sound {#renderer}
 
 Choose **Play Classic** in the launcher for the original look or **Play Enhanced** for updated lighting. Press **F11** to switch between windowed and fullscreen play. On Windows, press **F10** and select **Native** to match your desktop resolution.
 
-Open **Options** and choose **Sound** to adjust voices, effects and background sounds. Pick headphones or surround sound to match your setup.
+Open **Options** and choose **Sound** to adjust voices, effects and background sounds. Pick headphones or surround sound to match your setup. Campaign music changes as you move between areas. Weapons Range South has no music.
 
 ## Play with friends {#server}
 
@@ -103,7 +105,7 @@ Press **F7** to play in the editor viewport or **Shift+F7** to start in fullscre
 - Press **F6** to restart or **F11** to switch between fullscreen and the viewport.
 - Press **Esc** to release the mouse. If the mouse is already free, **Esc** stops the test and returns to editing.
 
-The development build adds sound and Vulkan playtests. Click **Clear view** to check the original mission fog. Use the sound button to mute the game. These controls are missing from the 0.2.0 download.
+The development build adds sound, Vulkan playtests and the solo death camera. Click **Clear view** to check the original mission fog. Use the sound button to mute the game. These controls are missing from the 0.2.0 download.
 
 To try your saved mission in the OpenBHD client, choose **File > Playtest**. If an objective stalls, open **Tools > Mission debugger** to step through the events.
 
