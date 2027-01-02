@@ -81,6 +81,24 @@ def parse(source):
     return checks, [[escape(v) for v in row] for row in missions]
 
 
+def gameplay(source):
+    """Read plain text only. Keep these notes out of the progress average."""
+    _, heading, rest = source.partition('## Gameplay checks\n')
+    if not heading:
+        return []
+    notes = []
+    for line in rest.split('\n## ', 1)[0].splitlines():
+        if not line.startswith('- '):
+            continue
+        match = re.fullmatch(r'- \*\*([^*]{1,60})\*\*\. (.{1,600})', line)
+        if not match:
+            raise ValueError('Expected a gameplay check with a bold label and a sentence')
+        notes.append(match.groups())
+    if not notes:
+        raise ValueError('Empty gameplay checks')
+    return notes
+
+
 def badge(score):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="148" height="22" role="img"
  aria-label="Roadmap progress {score:.1f}%">

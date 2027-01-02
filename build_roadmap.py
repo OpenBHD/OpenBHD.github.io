@@ -1,7 +1,8 @@
 """Render the measured tables from the engine's Markdown roadmap."""
 import argparse
 from discovery import publish
-from progress import fetch, parse, badge
+from html import escape
+from progress import fetch, parse, badge, gameplay
 from pathlib import Path
 import re
 
@@ -30,7 +31,8 @@ labels = {
     'Full campaign missions verified against retail from start to finish': 'Missions matched to the original from start to finish',
 }
 checks = [(labels.get(name, name), count, pct) for name, count, pct in checks]
-publish(public, score, checks, missions)
+notes = gameplay(source)
+publish(public, score, checks, missions, notes)
 header = home.split('<main')[0].replace('src="gallery.js"', 'src="roadmap.js"')
 header = header.replace('href="https://openbhd.github.io/"', 'href="https://openbhd.github.io/roadmap.html"')
 header = header.replace('class="road"', 'class="road" aria-current="page"')
@@ -51,8 +53,13 @@ parts = [header, f"""
 for name, count, pct in checks:
     parts.append(f'<div><strong>{name}</strong><span>{count}</span>'
                  f'<progress value="{pct}" max="100" aria-label="{name}">{pct}%</progress></div>')
-parts.append(f"""</div>
-<h2 id="campaigns">Mission checks</h2>
+parts.append('</div>')
+if notes:
+    parts.append('<h2 id="gameplay">Gameplay checks</h2><div class="gameplay">')
+    for label, detail in notes:
+        parts.append(f'<p><strong>{escape(label)}.</strong> {escape(detail)}</p>')
+    parts.append('</div>')
+parts.append(f"""<h2 id="campaigns">Mission checks</h2>
 <p>Choose a mission to see how many events load. These include objectives, orders and reinforcements. Even at 100%, the timing or outcome can differ from the original.</p>
 <p>If you get stuck, <a href="docs.html#contribute">report the first difference</a> you see.</p>
 <div id="filters" hidden>

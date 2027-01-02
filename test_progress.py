@@ -25,6 +25,14 @@ class ProgressTests(TestCase):
         self.assertEqual(score, Decimal('50'))
         self.assertIn('50.0%', ElementTree.fromstring(progress.badge(score)).attrib['aria-label'])
 
+    def test_gameplay(self):
+        source = sample() + '\n## Gameplay checks\n- **Sound**. Test the ending.\n## Other\n- Ignore'
+        self.assertEqual(progress.gameplay(source), [('Sound', 'Test the ending.')])
+        self.assertEqual(progress.gameplay(sample()), [])
+        self.assertEqual(progress.parse(source), progress.parse(sample()))
+        with self.assertRaises(ValueError):
+            progress.gameplay('## Gameplay checks\n- Missing label')
+
     def test_invalid(self):
         for before, after in [('BH01', 'TS01'), ('50.0%', '40.0%'), ('1 of 2', '1 of 0'),
                               ('Check 1', 'Check 0'), ('12.5%', '101.0%'), ('| 1 | 0 |', '| -1 | 0 |')]:

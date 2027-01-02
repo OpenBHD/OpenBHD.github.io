@@ -15,7 +15,7 @@ def markdown(path):
                                    if m[1].startswith('#') else '') + m[1], text)
 
 
-def publish(public: Path, score, metrics, missions):
+def publish(public: Path, score, metrics, missions, notes):
     sitemap = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for path in PAGES:
         ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = ORIGIN + path
@@ -54,6 +54,9 @@ def publish(public: Path, score, metrics, missions):
     full = [index, markdown(docs / 'manual.md'), '# Roadmap',
             f'Average across {len(metrics)} checks: {score:.1f}%']
     full.extend(f'- {label}: {count} ({pct}%)' for label, count, pct in metrics)
+    if notes:
+        full.append('## Gameplay checks')
+        full.extend(f'- **{label}**. {detail}' for label, detail in notes)
     full.append('## Mission checks\n\nEvent coverage measures which rules load. Missions can still stall.')
     full.extend(f'- {code} {title}: {pct} of events loaded, {missing} events and {disabled} script blocks skipped.'
                 for code, title, pct, missing, disabled, _ in missions)
